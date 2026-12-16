@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Math Drills">
+<meta name="theme-color" content="#FFF7EC">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Math Drills</title>
+<style>
+body{margin:0;background:#FFF7EC;color:#2A2838;font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,Roboto,sans-serif;min-height:100dvh}
+main{max-width:520px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 18px 28px}
+h1{font-size:34px;margin:10px 0 4px}p{color:#7A7489;margin:0 0 24px;font-size:16px}
+a{display:flex;align-items:center;gap:16px;text-decoration:none;color:#fff;border-radius:24px;padding:24px 22px;margin-bottom:16px;font-size:26px;font-weight:700}
+a span{font-size:44px}a small{display:block;font-size:15px;font-weight:500;opacity:.92}
+.m{background:linear-gradient(135deg,#FF7A3D,#FFB547);box-shadow:0 6px 0 #D85A22}
+.a{background:linear-gradient(135deg,#4C7DFF,#7AA2FF);box-shadow:0 6px 0 #3358C9}
+#st{font-size:14px;color:#7A7489;text-align:center;margin-top:20px}
+</style></head><body><main>
+<h1>Math Drills</h1><p>Pick what to practice.</p>
+<a class="m" href="times.html"><span>✖️</span><div>Times tables<small>Up to 12 × 12</small></div></a>
+<a class="a" href="addition.html"><span>➕</span><div>Addition<small>Up to 10 + 10</small></div></a>
+<div id="st"></div>
+</main>
+<script>
+if('serviceWorker' in navigator){
+  addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{document.getElementById('st').textContent='✓ Ready to use offline'}).catch(()=>{}));
+}
+</script>
+</body></html>
