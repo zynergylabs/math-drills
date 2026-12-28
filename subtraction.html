@@ -356,7 +356,7 @@ function correct(){
   $('hint').innerHTML=fast?(dt<1500?'⚡ Lightning!':'⚡ Fast!'):`✓ Right — try to go faster`;
   $('streak').textContent=R.streak>=3?`🔥${R.streak}`:'';
   beep(fast?[660,880]:[660]);
-  setTimeout(next,fast?380:700);
+  nextT=setTimeout(next,fast?380:700);
 }
 function wrong(){
   const q=cur();const ans=q.b;
@@ -376,7 +376,8 @@ function wrongRetype(){
   input='';const box=$('ansBox');box.className='ans bad';void box.offsetWidth;box.className='ans bad shake';
   setTimeout(()=>{if(wrongMode)box.textContent=''},250);
 }
-function retyped(){locked=true;$('ansBox').className='ans ok pop';beep([520]);setTimeout(next,450)}
+function retyped(){locked=true;$('ansBox').className='ans ok pop';beep([520]);nextT=setTimeout(next,450)}
+let nextT=0;
 function next(){
   R.idx++;
   if(R.idx>=R.queue.length)finish();else ask();
@@ -390,7 +391,7 @@ document.addEventListener('keydown',e=>{
   else if(e.key==='Backspace')press('B');
   else if(e.key==='Escape')quit();
 });
-function quit(){cancelAnimationFrame(raf);R=null;show('home');renderHome()}
+function quit(){clearTimeout(nextT);cancelAnimationFrame(raf);R=null;show('home');renderHome()}
 $('quit').onclick=quit;
 
 /* ---------- results ---------- */

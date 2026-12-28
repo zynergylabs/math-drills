@@ -78,8 +78,8 @@ h2{font-size:15px;margin:24px 0 10px;font-weight:600;color:var(--muted);text-tra
 .pad .go:active{background:var(--green)}
 
 /* place-value chart */
-.pv{border-collapse:separate;border-spacing:5px}
-.pv th{font-size:12px;font-weight:600;padding:2px 4px;border-radius:8px;line-height:1.1}
+.pv{border-collapse:separate;border-spacing:clamp(3px,1vw,5px)}
+.pv th{font-size:clamp(10px,2.8vw,12px);font-weight:600;padding:2px 1px;border-radius:8px;line-height:1.1}
 .pv th b{display:block;font-size:17px}
 .pv td{width:clamp(44px,13vw,64px);height:clamp(52px,14vw,70px);border-radius:12px;text-align:center;font-size:clamp(30px,9vw,42px);font-weight:700;background:var(--card);box-shadow:0 2px 0 var(--line)}
 .pv td.dim,.pv th.dim{opacity:.28}
@@ -112,6 +112,9 @@ h2{font-size:15px;margin:24px 0 10px;font-weight:600;color:var(--muted);text-tra
 .col .hl{background:var(--accent2)!important;color:#fff}
 .col .act{outline:3px solid var(--ink);outline-offset:-3px}
 .col .ac{background:rgba(255,181,71,.35)!important}
+
+/* keep the top of tall problems reachable */
+.view>:first-child{margin-top:auto}.view>:last-child{margin-bottom:auto}
 
 /* results */
 .bigemo{font-size:64px;text-align:center;margin:24px 0 0}
@@ -386,6 +389,7 @@ $('resetBtn').onclick=()=>{
 $('veil').onclick=e=>{if(e.target.id==='veil')$('veil').classList.remove('on')};
 
 /* ---------- engine ---------- */
+let timer=0;const later=(f,ms)=>{clearTimeout(timer);timer=setTimeout(f,ms)};
 let R=null,P=null,si=0,input='',mode='ask',wrongMode=false;
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0)}
 function start(li){R={li,L:LEVELS[li],k:0,ok:0,tot:0};show('quiz');$('lvname').textContent=R.L.title;newProblem()}
@@ -400,7 +404,14 @@ function askStep(){
   P.st.hl=s.hl;P.st.act=s.act;P.st.showWork=false;if(s.pre)s.pre(P.st);
   draw();$('ask').innerHTML=s.ask;$('goBtn').textContent='Check';
 }
-function draw(){$('view').innerHTML=P.view(P.st);drawAns()}
+function draw(){$('view').innerHTML=P.view(P.st);drawAns();fit()}
+// shrink a tall problem so it fits above the keypad on a phone
+function fit(){
+  const v=$('view'),g=v.querySelector('.col,.area');if(!g)return;
+  let z=1;g.style.zoom=z;
+  while(v.scrollHeight>v.clientHeight&&z>.6){z-=.04;g.style.zoom=z}
+}
+new ResizeObserver(fit).observe($('view'));
 function drawAns(cls){const a=$('ans');a.className='ans'+(cls?' '+cls:'');a.innerHTML=input?fmt(+input):'<span class="ph">?</span>'}
 function press(k){
   if(!R)return;
@@ -419,7 +430,7 @@ function check(){
     $('note').className='note good';$('note').innerHTML=s.note?`✓ ${s.note}`:'✓ Right!';
     drawAns('ok');beep([660,880]);
     si++;
-    if(si<P.steps.length){mode='wait';setTimeout(askStep,s.note?650:450)}
+    if(si<P.steps.length){mode='wait';later(askStep,s.note?650:450)}
     else finishProblem();
   }else{
     if(wrongMode){input='';const a=$('ans');drawAns('bad');void a.offsetWidth;a.classList.add('shake');return}
@@ -434,7 +445,7 @@ function check(){
 function finishProblem(){
   P.st.done=true;P.st.hl=null;P.st.act=null;draw();drawAns('ok');
   if(P.pause){mode='next';$('ask').innerHTML='';$('goBtn').textContent='Next ›'}
-  else{mode='wait';setTimeout(advance,800)}
+  else{mode='wait';later(advance,800)}
 }
 function advance(){R.k++;if(R.k>=R.L.n)results();else newProblem()}
 $('pad').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();press(b.dataset.k)});
@@ -442,7 +453,7 @@ document.addEventListener('keydown',e=>{
   if(!$('quiz').classList.contains('on'))return;
   if(/^[0-9]$/.test(e.key))press(e.key);else if(e.key==='Backspace')press('B');else if(e.key==='Enter')press('G');else if(e.key==='Escape')quit();
 });
-function quit(){R=null;show('home');renderHome()}
+function quit(){clearTimeout(timer);R=null;show('home');renderHome()}
 $('quit').onclick=quit;
 
 function results(){
