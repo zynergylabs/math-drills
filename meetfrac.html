@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Math Drills">
+<meta name="theme-color" content="#FFF7EC">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Meet Fractions</title>
+<style>:root{color-scheme:light;--bg:#FFF7EC;--card:#fff;--ink:#2A2838;--muted:#6E687D;--line:#EFE4D4;--accent:#FF7A3D;--accent2:#FFB547;--blue:#4C7DFF;--green:#22B573;--red:#D93A40;--gray:#E6DFD3;
+--cg:#C8440B;--ce:#2C59D6;--ct:#0B7A4A}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Fredoka",ui-rounded,"SF Pro Rounded",system-ui,-apple-system,Roboto,sans-serif}
+body{-webkit-user-select:none;user-select:none;touch-action:manipulation}
+button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
+.screen{display:none;max-width:560px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom))}
+.screen.on{display:block}
+h1{font-size:32px;line-height:1.1;margin:4px 0 6px;font-weight:700}
+h2{font-size:18px;margin:26px 0 10px;font-weight:600;color:var(--muted)}
+.sub{color:var(--muted);margin:0 0 16px;font-size:16px;line-height:1.4}
+.nav a{display:inline-block;color:var(--muted);text-decoration:none;font-size:17px;font-weight:600;padding:8px 8px 8px 0}
+.next{width:100%;text-align:left;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#3A1600;border-radius:22px;padding:18px 20px;box-shadow:0 6px 0 #D85A22;display:flex;align-items:center;gap:14px}
+.next:active{transform:translateY(4px);box-shadow:0 2px 0 #D85A22}
+.next small{display:block;font-size:15px;font-weight:500}.next b{display:block;font-size:26px;line-height:1.15;font-weight:700}
+.next i{margin-left:auto;font-size:34px;font-style:normal;font-weight:700}
+.lv{width:100%;display:flex;align-items:center;gap:14px;text-align:left;background:var(--card);border-radius:18px;padding:11px 14px;margin-bottom:10px;box-shadow:0 3px 0 var(--line)}
+.lv:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.lv .n{flex:none;width:42px;height:42px;border-radius:50%;background:var(--gray);display:grid;place-items:center;font-size:20px;font-weight:700}
+.lv.done .n{background:var(--ct);color:#fff}
+.lv b{display:block;font-size:19px;font-weight:600}.lv small{color:var(--muted);font-size:15px}
+.set{display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:17px}
+.seg{display:inline-flex;background:var(--card);border-radius:14px;padding:3px;box-shadow:0 2px 0 var(--line)}
+.seg button{min-height:44px;padding:0 18px;border-radius:11px;font-size:16px;font-weight:600}.seg .on{background:var(--ink);color:#fff}
+.link{color:var(--muted);font-size:16px;text-decoration:underline;padding:12px 0}
+details{background:var(--card);border-radius:18px;padding:4px 16px;margin-top:22px;box-shadow:0 3px 0 var(--line);line-height:1.45}
+summary{font-size:18px;font-weight:600;padding:12px 0;cursor:pointer}details p{margin:0 0 12px;font-size:16px}
+.btn{background:var(--ce);color:#fff;font-size:22px;font-weight:600;min-height:60px;padding:0 22px;border-radius:18px;box-shadow:0 4px 0 #1F43A6;flex:1}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #1F43A6}
+.btn.alt{background:var(--card);color:var(--ink);box-shadow:0 4px 0 var(--line)}
+.btn.go{background:var(--ct);box-shadow:0 4px 0 #075634}
+.row{display:flex;gap:12px;margin-top:14px}
+/* play */
+#play{padding:0;height:100dvh;max-width:680px}
+#play.on{display:flex;flex-direction:column}
+.top{flex:none;display:flex;align-items:center;gap:10px;padding:max(12px,env(safe-area-inset-top)) 16px 4px}
+.ic{flex:none;width:46px;height:46px;border-radius:14px;background:var(--card);box-shadow:0 2px 0 var(--line);display:grid;place-items:center;font-size:26px;line-height:1}
+.ic svg{width:26px;height:26px}
+.prog{flex:1;height:14px;background:var(--gray);border-radius:8px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+#ask{flex:none;text-align:center;font-size:clamp(21px,5.6vw,28px);font-weight:600;line-height:1.25;padding:8px 18px 4px;text-wrap:balance}
+#ask .story{display:block;background:var(--card);border-radius:20px;padding:14px 16px;margin-bottom:10px;box-shadow:0 3px 0 var(--line);font-weight:500}
+g-{color:var(--cg);font-weight:700}e-{color:var(--ce);font-weight:700}t-{color:var(--ct);font-weight:700}
+#scene{flex:1;min-height:90px;padding:4px 16px;display:flex;align-items:center;justify-content:center}
+#scene>svg{width:100%;height:100%;max-height:440px}
+#eq{flex:none;text-align:center;font-size:clamp(22px,min(7vw,4vh),36px);font-weight:700;line-height:1.3;min-height:1.35em;padding:4px 8px}
+#eq>div{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 .28em;margin:3px 0}
+#play.bare #scene{display:none}#play.bare #eq{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;font-size:clamp(28px,min(9vw,6vh),46px)}
+f-{display:inline-flex;flex-direction:column;align-items:stretch;text-align:center;vertical-align:middle;line-height:1.12;font-weight:700;font-size:.86em;margin:0 .08em}
+f- i{font-style:normal;color:var(--cg);border-bottom:3px solid var(--ink);padding:0 .16em 1px}f- b{color:var(--ce);padding:1px .16em 0;font-weight:700}
+f-.t i,f-.t b{color:var(--ct)}#eq f- .box{margin:2px 0;display:block}
+m-{display:inline-flex;align-items:center;gap:.1em;vertical-align:middle;font-weight:700;color:var(--cg)}m-.t{color:var(--ct)}
+#ask f-{font-size:.8em}#note f-{font-size:.78em}
+.picks f-{font-size:1em}
+.box{display:inline-block;min-width:1.7em;border:3px dashed #B9AE9C;border-radius:12px;background:var(--card);padding:0 .2em;min-height:1.25em;vertical-align:middle}
+.box{cursor:pointer;line-height:1.2}.box.at{border:3px solid var(--ce)}.box.gh{color:#8D8598}
+.box.ok{border:3px solid var(--ct);color:var(--ct)}.box.bad{border-color:var(--red);animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-4px)}}
+#note{flex:none;text-align:center;font-size:18px;font-weight:500;line-height:1.3;min-height:48px;padding:4px 18px;display:grid;place-items:center;color:var(--cg)}
+#note.good{color:var(--ct);font-weight:600}
+#ctl{flex:none;padding:4px 16px max(16px,env(safe-area-inset-bottom));min-height:148px;display:flex;flex-direction:column;justify-content:flex-end}
+.pad{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.pad button{height:62px;border-radius:16px;background:var(--card);font-size:28px;font-weight:600;box-shadow:0 4px 0 var(--line)}
+.pad button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.pad .ok{background:var(--ct);color:#fff;box-shadow:0 4px 0 #075634}
+.picks{display:flex;gap:12px}.picks .btn{background:var(--card);color:var(--ink);box-shadow:0 4px 0 var(--line);min-height:76px;font-size:clamp(20px,6vw,30px);padding:0 8px}
+.no{opacity:.35;pointer-events:none}.yes{background:#D6F5E6!important;box-shadow:0 0 0 4px var(--ct)!important}
+.cards{width:100%;height:100%;display:grid;gap:12px;grid-auto-rows:minmax(0,1fr)}
+.cards button{background:var(--card);border-radius:22px;box-shadow:0 4px 0 var(--line);padding:8px}.cards svg{width:100%;height:100%;display:block}
+@media(min-width:600px){.cards{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);max-height:330px}}
+.dial{display:flex;gap:12px;margin-bottom:12px}.dial>div{flex:1;text-align:center;font-size:17px;font-weight:600;color:var(--muted)}
+.dial p{margin:4px 0 0;display:flex;align-items:center;justify-content:space-between;background:var(--card);border-radius:18px;padding:5px}
+.dial p b{font-size:30px;color:var(--ink)}.dial button{width:52px;height:52px;border-radius:14px;background:var(--gray);font-size:30px;font-weight:700}
+#scene [data-i]{cursor:pointer}
+.work{background:var(--card);border-radius:22px;box-shadow:0 3px 0 var(--line);padding:12px 20px;font-size:clamp(19px,5.4vw,26px);font-weight:600;text-align:center;max-height:100%;overflow-y:auto}.work p{margin:7px 0}.work small{display:block;font-size:15px;font-weight:500;color:var(--muted)}
+.chips{width:100%;display:grid;gap:18px}.chips p{margin:0 0 6px;font-size:18px;font-weight:600;color:var(--muted)}.chips div{display:flex;gap:7px;flex-wrap:wrap}.chips span{min-width:44px;height:44px;padding:0 6px;border-radius:13px;background:var(--card);box-shadow:0 3px 0 var(--line);display:grid;place-items:center;font-size:21px;font-weight:600}.chips .hit{background:#BDEBD5;color:#075634}
+.ptitle{font-size:18px;margin:22px 0 10px;font-weight:600;color:var(--muted)}
+.pop{animation:pop .25s}@keyframes pop{0%{transform:scale(.3)}}
+.turn{transition:transform 1.1s ease-in-out}
+@media(max-height:620px){.pad button{height:48px}#ctl{min-height:112px}#note{min-height:30px;font-size:16px}.btn{min-height:50px}.picks .btn{min-height:56px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#done{text-align:center}#done svg{width:min(100%,360px);height:170px;margin-top:10px}#done h1{font-size:36px}
+.msg{background:#DDF5E9;color:#075634;border-radius:18px;padding:16px;font-size:19px;font-weight:500;line-height:1.35}.msg.try{background:#FFE9D9;color:#8A3208}
+@media(max-height:720px){#ask{font-size:19px;line-height:1.2;padding:4px 14px}#ask .story{padding:7px 12px;margin-bottom:5px}#eq{font-size:22px}#eq>div{margin:1px 0}#eq .box{line-height:1.05;min-height:1.1em}#scene{min-height:70px}.pad button{height:50px}#ctl{min-height:118px}.work{font-size:18px;padding:5px 18px}.work p{margin:3px 0}.chips{gap:8px}.chips p{margin:0 0 3px;font-size:15px}.chips span{min-width:36px;height:34px;font-size:18px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="cookie"><circle r="11" fill="#B8733A"/><circle r="9.6" cy="-.8" fill="#E0A05C"/><g fill="#5A2F16"><circle cx="-4" cy="-4" r="1.8"/><circle cx="3.6" cy="-3.4" r="1.6"/><circle cx="0" cy="1.6" r="1.9"/><circle cx="-5" cy="3.6" r="1.4"/><circle cx="5" cy="4" r="1.6"/></g></g>
+<g id="apple"><path d="M0-6C-5-10-11-6-10 1-9 8-4 12 0 10 4 12 9 8 10 1 11-6 5-10 0-6Z" fill="#E23B3B"/><path d="M-7-1C-7-4-5-5-4-5" stroke="#FFB3A8" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M0-6 1-11" stroke="#6B3F1D" stroke-width="1.8" stroke-linecap="round"/><path d="M1-9C4-13 8-12 9-11 7-8 3-7 1-9Z" fill="#3FA34D"/></g>
+<g id="fish"><path d="M5 0 12-7V7Z" fill="#E56A00"/><ellipse cx="-1.5" rx="9.5" ry="6.8" fill="#FF9226"/><path d="M-1-6.6Q2 0-1 6.6" stroke="#fff" stroke-width="2.4" fill="none"/><circle cx="-6.5" cy="-1.6" r="1.6" fill="#2A2838"/></g>
+<g id="berry"><path d="M0 11C-9 6-11-1-8-5-5-8 5-8 8-5 11-1 9 6 0 11Z" fill="#E8325A"/><path d="M-7-6 0-9 7-6 3-4 0-2-3-4Z" fill="#3FA34D"/><g fill="#FFE08A"><circle cx="-4" cy="1" r="1"/><circle cx="4" cy="1" r="1"/><circle cy="5" r="1"/><circle cy="0" r="1"/></g></g>
+<g id="star"><path d="M0-11 3.2-3.8 11-3.2 5 2 7 10 0 5.8-7 10-5 2-11-3.2-3.2-3.8Z" fill="#FFC21F" stroke="#D99A00" stroke-width="1.2" stroke-linejoin="round"/></g>
+<g id="frog"><ellipse cx="-8" cy="7" rx="7" ry="4" fill="#23824A"/><ellipse cx="8" cy="7" rx="7" ry="4" fill="#23824A"/><ellipse rx="12" ry="9.5" fill="#37B067"/><circle cx="-6" cy="-9" r="5" fill="#37B067"/><circle cx="6" cy="-9" r="5" fill="#37B067"/><circle cx="-6" cy="-9.4" r="3" fill="#fff"/><circle cx="6" cy="-9.4" r="3" fill="#fff"/><circle cx="-6" cy="-9.4" r="1.5"/><circle cx="6" cy="-9.4" r="1.5"/><path d="M-6 0Q0 5 6 0" stroke="#14572E" stroke-width="1.6" fill="none" stroke-linecap="round"/></g>
+</defs></svg>
+<section id="home" class="screen on">
+  <div class="nav"><a href="index.html">‹ Menu</a></div>
+  <h1 id="hT"></h1>
+  <p class="sub" id="hS"></p>
+  <button class="next" id="nextBtn"></button>
+  <div id="levels"></div>
+  <h2>Settings</h2>
+  <div class="set" id="voiceRow"><span>Read questions aloud</span><div class="seg" id="voiceSeg"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
+  <div class="set"><span>Sounds</span><div class="seg" id="soundSeg"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
+  <button class="link" id="reset">Start over from step 1</button>
+  <details><summary>For grown-ups</summary><p>The idea to listen for: <b>the bottom says how many equal pieces make the whole, and the top says how many you have</b>. The top is always orange and the bottom is always blue.</p><p>The common mix-up is thinking 1/8 is bigger than 1/3 because 8 is bigger than 3. Step 5 is about that.</p><p>Steps 9 to 11, where 1/2 and 2/4 are the same amount, matter most for what comes next. He should be sure of them before he starts adding fractions.</p><p>He needs to know his times tables for those last steps. Away from the screen, ask for "three fourths" of a sandwich or a third of a cup.</p><p>A step is finished when 80% of his answers are right on the first try.</p></details>
+</section>
+<section id="play" class="screen">
+  <div class="top"><button class="ic" id="quit" aria-label="Back to all steps">×</button><div class="prog"><i id="bar"></i></div>
+    <button class="ic" id="say" aria-label="Read it aloud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9Z" fill="currentColor"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg></button></div>
+  <div id="ask" aria-live="polite"></div>
+  <div id="scene"></div>
+  <div id="eq"></div>
+  <div id="note" aria-live="polite"></div>
+  <div id="ctl"></div>
+</section>
+<section id="done" class="screen">
+  <div id="dPic"></div><h1 id="dTitle"></h1><p class="sub" id="dScore"></p>
+  <div class="msg" id="dMsg"></div>
+  <div class="row"><button class="btn go" id="dNext"></button></div>
+  <div class="row"><button class="btn alt" id="dAgain">Play again</button><button class="btn alt" id="dHome">All steps</button></div>
+</section>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),seq=n=>Array.from({length:n},(_,i)=>i);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const pickN=(list,n)=>{const r=[];while(r.length<n)r.push(...shuf(list));return r.slice(0,n)};
+const gcd=(a,b)=>b?gcd(b,a%b):a,lcm=(a,b)=>a*b/gcd(a,b);
+// every list [x,y,...] from the ranges that passes the test
+const combos=(ranges,ok)=>{let r=[[]];for(const g of ranges)r=r.flatMap(x=>g.map(y=>[...x,y]));return r.filter(x=>ok(...x))};
+const to=(a,b)=>seq(b-a+1).map(i=>i+a);
+
+/* ---------- writing numbers ---------- */
+const B='□',G=n=>`<g->${n}</g->`,E=n=>`<e->${n}</e->`,T=n=>`<t->${n}</t->`;
+const ONE={1:'whole',2:'half',3:'third',4:'fourth',5:'fifth',6:'sixth',7:'seventh',8:'eighth',9:'ninth',10:'tenth',12:'twelfth'};
+const names=d=>d===2?'halves':ONE[d]?ONE[d]+'s':`${d}ths`,one=d=>ONE[d]||`${d}th`;
+const words=(n,d)=>`${n} ${+n===1?one(d):names(d)}`;
+const F=(n,d,c='')=>{const s=typeof n==='number'&&typeof d==='number'?(ONE[d]?words(n,d):`${n} over ${d}`):'';return `<f- class="${c}"${s?` role="img" aria-label="${s}"`:''}><i>${n}</i><b>${d}</b></f->`};
+const M=(w,n,d,c='')=>w===0?F(n,d,c):`<m- class="${c}">${w}${F(n,d,c)}</m->`;
+// simplest way to write n/d: whole, mixed or plain fraction
+const V=(n,d,c='t')=>{const g=gcd(n,d);n/=g;d/=g;const w=Math.floor(n/d),r=n%d;return r===0?`<m- class="${c}">${w}</m->`:M(w,r,d,c)};
+const L=(...rows)=>rows.filter(Boolean).map(r=>`<div>${r}</div>`).join('');
+
+/* ---------- pictures ---------- */
+const OR='#FF9A5C',BL='#8FAAFF',GR='#5CCB96',INK='#4A3F33';
+const fillAt=(seg,i)=>{let k=0;for(const [n,c] of seg||[]){k+=n;if(i<k)return c}return null};
+const sfrac=(x,y,n,d,z,c1='#C8440B',c2='#2C59D6')=>`<g text-anchor="middle" font-weight="700" font-size="${z}"><text x="${x}" y="${y-z*.22}" fill="${c1}">${n}</text><path d="M${x-z*.5*(''+d).length*.7-2} ${y}H${x+z*.5*(''+d).length*.7+2}" stroke="#2A2838" stroke-width="2.4"/><text x="${x}" y="${y+z*.92}" fill="${c2}">${d}</text></g>`;
+const edges=(d,w)=>{const a=w||Array(d).fill(1),t=a.reduce((x,y)=>x+y,0);let k=0;return [0,...a.map(v=>(k+=v)/t)]};
+/* rows: {d, of wholes, seg:[[count,colour]], label:[n,d] or text, cut, w: uneven widths, num: count pieces, gnum: group size, gone: last x pieces crossed out} */
+function bars(s){
+  const R=s.rows,lab=R.some(r=>r.label!=null),LW=lab?48:4,mx=Math.max(...R.map(r=>r.of||1)),per=s.per||mx,gap=10,U=(356-LW-gap*(per-1))/per;
+  const total=R.reduce((a,r)=>a+Math.ceil((r.of||1)/per),0),h=total===1?130:total===2?92:total===3?68:50;let y=4,o='';
+  R.forEach((r,ri)=>{const of=r.of||1,e=edges(r.d,r.w),on=(r.seg||[]).reduce((a,x)=>a+x[0],0),y0=y;
+    for(let k=0;k<of;k++){const X=LW+(k%per)*(U+gap);if(k&&k%per===0)y+=h+12;
+      for(let j=0;j<r.d;j++){const i=k*r.d+j,x=X+e[j]*U,w=(e[j+1]-e[j])*U,g=r.gnum&&i<on?Math.floor(i/r.gnum):-1,c=g>=0?[OR,BL,GR,'#F5C542'][g%4]:fillAt(r.seg,i),gone=r.gone&&i<on&&i>=on-r.gone;
+        o+=`<g ${s.tap?`data-i="${i}"`:''}><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${gone?'#F1E9DC':c||'#fff'}" stroke="${INK}" stroke-width="2"/>`;
+        if(gone)o+=`<path d="M${x+w*.25} ${y+h*.3}L${x+w*.75} ${y+h*.7}M${x+w*.75} ${y+h*.3}L${x+w*.25} ${y+h*.7}" stroke="#D93A40" stroke-width="3" stroke-linecap="round"/>`;
+        if(r.cut)for(let q=1;q<r.cut;q++)o+=`<path d="M${x+w*q/r.cut} ${y}V${y+h}" stroke="${INK}" stroke-width="2" stroke-dasharray="5 4"/>`;
+        const t=g>=0?g+1:r.num&&i<Math.min(on,r.upto??99)?i+1:r.numAll?i+1:null;
+        if(t!=null&&!gone)o+=`<text x="${x+w/2}" y="${y+h/2+7}" text-anchor="middle" font-size="${Math.min(22,w*.75)}" font-weight="700" fill="#2A2838">${t}</text>`;
+        o+='</g>'}
+      o+=`<rect x="${X}" y="${y}" width="${U}" height="${h}" rx="3" fill="none" stroke="${INK}" stroke-width="4" pointer-events="none"/>`}
+    if(r.label!=null){const my=(y0+y+h)/2;o+=Array.isArray(r.label)?(r.label[2]?`<text x="9" y="${my+8}" text-anchor="middle" font-size="23" font-weight="700" fill="#C8440B">${r.label[2]}</text>`+sfrac(30,my,r.label[0],r.label[1],19):sfrac(21,my,r.label[0],r.label[1],22)):`<text x="21" y="${my+8}" text-anchor="middle" font-size="22" font-weight="700">${r.label}</text>`}
+    y+=h+(R[ri+1]?16:4)});
+  return `<svg viewBox="0 0 360 ${y}" role="img" aria-label="Fraction bars">${o}</svg>`}
+function pizza(cx,cy,r,p){
+  const d=p.d,e=edges(d,p.w),pt=(a,q)=>[cx+q*Math.sin(a*2*Math.PI),cy-q*Math.cos(a*2*Math.PI)];
+  let o=`<circle cx="${cx}" cy="${cy}" r="${r+5}" fill="#fff" stroke="#DCD3C4" stroke-width="2"/>`;
+  for(let j=0;j<d;j++){const on=j<p.n||(p.on&&p.on[j]),gone=p.eaten&&p.eaten[j],[x1,y1]=pt(e[j],r),[x2,y2]=pt(e[j+1],r),[mx,my]=pt((e[j]+e[j+1])/2,d===1?0:r*(d>6?.68:.58)),big=e[j+1]-e[j]>.5?1:0;
+    const path=d===1?`M${cx} ${cy-r}a${r} ${r} 0 1 1-.01 0Z`:`M${cx} ${cy}L${x1} ${y1}A${r} ${r} 0 ${big} 1 ${x2} ${y2}Z`,full=on&&!gone;
+    o+=`<g ${p.tap?`data-i="${(p.base||0)+j}"`:''}><path d="${path}" fill="${full?'#FFC65C':'#FBF6EE'}" stroke="${full?'#B9652A':'#B5A78F'}" stroke-width="${full?2.6:2}" stroke-linejoin="round" ${gone||!full?'stroke-dasharray="5 4"':''}/>`;
+    if(full){o+=d===1?`<circle cx="${cx}" cy="${cy}" r="${r-1}" fill="none" stroke="#C97B34" stroke-width="5"/>`:`<path d="M${x1} ${y1}A${r} ${r} 0 ${big} 1 ${x2} ${y2}" fill="none" stroke="#C97B34" stroke-width="6"/>`;
+      if(p.num)o+=`<text x="${mx}" y="${my+6}" text-anchor="middle" font-size="18" font-weight="700" fill="#5A2400">${(p.base||0)+j+1}</text>`;
+      else o+=d===1?[[-14,-12],[13,-9],[-6,14],[16,15]].map(q=>`<circle cx="${cx+q[0]*r/50}" cy="${cy+q[1]*r/50}" r="${r*.11}" fill="#DE4B33"/>`).join(''):`<circle cx="${mx}" cy="${my}" r="${Math.min(r*.13,r*1.1/d)}" fill="#DE4B33"/>`}
+    o+='</g>'}
+  return o}
+/* n/d of pizza, more than one pizza if needed */
+function pies(s){
+  const of=s.of||Math.max(1,Math.ceil(s.n/s.d)),c=of<=3?of:of===4?2:3,rw=Math.ceil(of/c);
+  return `<svg viewBox="0 0 ${c*124} ${rw*124}" role="img" aria-label="Pizza cut into pieces">`+seq(of).map(k=>pizza(62+(k%c)*124,62+Math.floor(k/c)*124,52,{d:s.d,w:s.w,n:s.on?0:s.n-k*s.d,on:s.on,eaten:s.eaten,tap:s.tap,base:k*s.d,num:s.num})).join('')+'</svg>'}
+/* each row is a mixed number [whole, n, d]; gone: [whole, n] to cross out */
+function mixed(s){
+  const one1=s.rows[0],all=one1[0]+Math.ceil(one1[1]/one1[2]);if(s.rows.length===1&&all>3){const k=Math.min(3,one1[0]);return mixed({rows:[[k,0,1],[one1[0]-k,one1[1],one1[2]]]})}
+  const c=Math.max(2,...s.rows.map(r=>r[0]+Math.ceil(r[1]/r[2]))),H=s.rows.length;
+  return `<svg viewBox="0 0 ${c*112} ${H*114}" role="img" aria-label="Whole pizzas and pieces">`+s.rows.map(([w,n,d],i)=>{const parts=Math.ceil(n/d);return seq(w+parts).map(k=>pizza((c-w-parts)*56+56+k*112,57+i*114,47,k<w?{d:1,n:1}:{d,n:n-(k-w)*d})).join('')}).join('')+'</svg>'}
+/* number line 0..max cut into d; frog at p */
+function line(s){
+  const max=s.max||1,N=max*s.d,x=i=>26+308*i/N,y=104;
+  return `<svg viewBox="0 0 360 172" role="img" aria-label="Number line from 0 to ${max}"><rect y="${y}" width="360" height="68" rx="14" fill="#BFE8F5"/><path d="M14 ${y}H346" stroke="#2A2838" stroke-width="4" stroke-linecap="round"/>`+
+  seq(N+1).map(i=>{const W=i%s.d===0;return `<path d="M${x(i)} ${y-(W?12:8)}v${W?24:16}" stroke="#2A2838" stroke-width="${W?4:3}"/>`+(W?`<text x="${x(i)}" y="${y+39}" text-anchor="middle" font-size="24" font-weight="700">${i/s.d}</text>`:s.lab&&i<=s.lab?sfrac(x(i),y+34,i,s.d,17):'')}).join('')+
+  seq(s.hops||0).map(i=>{const p=x(i),q=x(i+1),h=Math.min(60,(q-p)*.9);return `<path d="M${p} ${y-12}Q${(p+q)/2} ${y-12-h} ${q} ${y-12}" fill="none" stroke="#C8440B" stroke-width="3.5" stroke-linecap="round"/><text x="${(p+q)/2}" y="${y-16-h/2}" text-anchor="middle" font-size="17" font-weight="700" fill="#C8440B">${i+1}</text>`}).join('')+
+  (s.p!=null?`<g transform="translate(${x(s.p)} ${y-15})" pointer-events="none"><g class="pop"><use href="#frog"/></g></g>`:'')+
+  (s.tap?seq(N+1).map(i=>`<rect data-i="${i}" x="${x(i)-154/N}" y="0" width="${308/N}" height="172" fill="transparent"/>`).join(''):'')+'</svg>'}
+/* a/b of the width and, from stage 2, c/d of the height */
+function area(s){
+  const {a,b,c,d}=s,Z=220,o=[];let k=0;
+  const two=s.stage!==1;
+  for(let r=0;r<(two?d:1);r++)for(let q=0;q<b;q++){const H=Z/(two?d:1),w=Z/b,A=q<a,C=two&&r<c,hit=A&&C;
+    o.push(`<rect x="${50+q*w}" y="${6+r*H}" width="${w}" height="${H}" fill="${hit?GR:A?'#FFD3B5':C?'#D9E2FF':'#fff'}" stroke="${INK}" stroke-width="2"/>`+(hit&&s.num?`<text x="${50+q*w+w/2}" y="${6+r*H+H/2+7}" text-anchor="middle" font-size="20" font-weight="700">${++k}</text>`:''))}
+  return `<svg viewBox="0 0 280 272" role="img" aria-label="A square cut into pieces">${o.join('')}<rect x="50" y="6" width="${Z}" height="${Z}" fill="none" stroke="${INK}" stroke-width="4"/>${sfrac(50+Z*a/b/2,249,a,b,18,'#C8440B','#C8440B')}${two?sfrac(25,6+Z*c/d/2,c,d,18,'#2C59D6','#2C59D6'):''}</svg>`}
+/* total things in d equal rows, first t rows picked */
+function set(s){
+  const e=s.total/s.d,w=e*32+14,K=['cookie','apple','star','fish','berry'][s.kind%5];
+  return `<svg viewBox="0 0 ${w+4} ${s.d*40+2}" role="img" aria-label="${s.total} things">`+seq(s.d).map(r=>`<rect x="2" y="${r*40+2}" width="${w}" height="36" rx="13" fill="${s.split?(r<s.t?'#FFD3B5':'#fff'):'none'}" stroke="${s.split?(r<s.t?'#C8440B':'#DCD3C4'):'none'}" stroke-width="2.5"/>`+seq(e).map(j=>`<use href="#${K}" transform="translate(${25+j*32} ${r*40+20}) scale(1.08)"/>`).join('')).join('')+'</svg>'}
+function mult(s){ // two lists of multiples
+  return `<div class="chips">${s.ds.map(d=>`<div style="display:block"><p>Count by ${d}s</p><div>${seq(s.len?.[d]||Math.max(5,Math.ceil(s.m/d)+1)).slice(0,7).map(i=>`<span class="${s.hit&&(i+1)*d===s.m?'hit':''}">${(i+1)*d}</span>`).join('')}</div></div>`).join('')}</div>`}
+const PIC={bars,pies,mixed,line,area,set,mult,html:s=>s.h};
+const pic=s=>s?PIC[s.type](s):'';
+const bar=(rows,x)=>({type:'bars',rows:Array.isArray(rows)?rows:[rows],...x});
+const two=(a,b,c,d,x)=>bar([{d:b,seg:[[a,OR]],label:[a,b]},{d,seg:[[c,BL]],label:[c,d]}],x);
+
+/* ---------- kinds of steps ---------- */
+// fill the boxes; ans lists the numbers in order. near(v) can answer "almost" without counting a miss. show(scene) helps on the picture
+const num=(ask,eq,ans,hint,x)=>({t:'num',ask,eq,ans:[].concat(ans),hint,...x});
+const pickT=(ask,opts,hint,x)=>({t:'pick',ask,opts:x&&x.keep?opts:shuf(opts),hint,...x});
+const doIt=(ask,label,after,eq)=>({t:'do',ask,label,after,eq});
+const simple=(n,d,pre='')=>{const g=gcd(n,d);return num(`Can you write ${F(n,d)} with smaller numbers?`,`${pre}${F(n,d)} = ${F(B,B)}`,[n/g,d/g],`Divide the top and the bottom by the same number. ${g} goes into both.`,
+  {near:v=>v[1]&&v[0]*d===v[1]*n?(v[1]>=d?'Same amount, but the numbers need to get smaller.':'Yes, and it can get even smaller!'):null})};
+const unmix=(n,d)=>{const w=Math.floor(n/d),r=n%d;return r?num(`${F(n,d)} is more than 1. How many wholes, and what is left?`,`${F(n,d)} = ${B}${F(B,d)}`,[w,r],`${F(d,d)} makes 1 whole. How many ${d}s fit in ${n}? What is left over?`):num(`${F(n,d)} is a whole number. Which one?`,`${F(n,d)} = ${B}`,[w],`${F(d,d)} makes 1 whole. How many ${d}s fit in ${n}?`)};
+// steps that tidy an answer up: take out wholes, then shrink
+const tidy=(n,d)=>{const r=[],w=Math.floor(n/d),k=n%d;if(n>=d)r.push(unmix(n,d));if(k&&gcd(k,d)>1){const g=gcd(k,d);r.push(w?num(`Can you write ${F(k,d)} with smaller numbers?`,`${M(w,k,d)} = ${w}${F(B,B)}`,[k/g,d/g],`Divide the top and the bottom by the same number. ${g} goes into both.`,{near:v=>v[1]&&v[0]*d===v[1]*k&&v[1]<d?'Yes, and it can get even smaller!':null}):simple(k,d))}return r};
+// whole answer in one go: [whole][top/bottom], any correct simplest form
+const free=(ask,eq,n,d,work,hint,x)=>({t:'free',ask,eq:`${eq} = ${B}${F(B,B)}`,n,d,work,hint,...x});
+const work=rows=>({type:'html',h:`<div class="work">${rows.filter(Boolean).map(r=>`<p>${r}</p>`).join('')}</div>`});
+// written-out solutions. numbers are [whole, top, bottom]
+const im=([w,n,d])=>w*d+n,mx=x=>x[2]===1?String(x[0]):M(...x);
+function addWork(a,b,sg){
+  const m=lcm(a[2],b[2]),A=a[1]*m/a[2],C=b[1]*m/b[2],w=sg==='+'?a[0]+b[0]:a[0]-b[0],show=(w,n)=>!n?w:w?M(w,n,m):F(n,m);
+  const r=[`${mx(a)} ${sg} ${mx(b)}`];
+  if(a[2]>1&&(a[2]!==m||b[2]!==m))r.push(`<small>Same bottom: ${m}</small>${show(a[0],A)} ${sg} ${show(b[0],C)}`);
+  let N=sg==='+'?A+C:A-C;
+  if(N<0){r.push(`<small>Break 1 whole into ${F(m,m)}</small>${show(a[0]-1,A+m)} − ${show(b[0],C)}`);r.push(`= ${w-1?M(w-1,N+m,m):F(N+m,m)}`)}else r.push(`= ${N?show(w,N):w}`);
+  const n=sg==='+'?im(a)*m/a[2]+im(b)*m/b[2]:im(a)*m/a[2]-im(b)*m/b[2],last=V(n,m);
+  if((N<0?N+m:N)>=m||gcd((N+m)%m,m)>1)r.push(`<small>Tidy up</small>= ${last}`);return work(r)}
+function mulWork(a,b,sg){
+  const A=im(a),C=im(b),r=[`${mx(a)} ${sg} ${mx(b)}`];
+  if(a[0]||b[0])r.push(`<small>Write both as fractions</small>${F(A,a[2])} ${sg} ${F(C,b[2])}`);
+  const [n2,d2]=sg==='÷'?[b[2],C]:[C,b[2]];if(sg==='÷')r.push(`<small>Keep, change, flip</small>${F(A,a[2])} × ${F(n2,d2)}`);
+  const n=A*n2,d=a[2]*d2;r.push(`= ${F(n,d)}`);if(n>=d||gcd(n,d)>1)r.push(`<small>Tidy up</small>= ${V(n,d)}`);return work(r)}
+
+const APP={key:'meetfrac-v1',title:'Meet Fractions',sub:'Find out what a fraction really is. No timer, so take your time.',
+ done:'You know what fractions mean! Next stop: adding them.',next:{label:'Start adding fractions',url:'addfrac.html'}};
+const pz=(n,d,x)=>({type:'pies',n,d,...x}),br=(n,d,x)=>bar({d,seg:[[n,OR]],...x});
+const shape=(k,n,d,x)=>k%2?br(n,d,x):pz(n,d,x);
+const uneven=d=>{const w=Array(d).fill(1);w[rnd(0,d-1)]=2.6;if(d>2){let j;do j=rnd(0,d-1);while(w[j]>1);w[j]=.5}return w};
+const thing=k=>k%2?'bar':'pizza';
+const colorStep=(n,d,k)=>({t:'tap',ask:`Color ${F(n,d)} of the ${thing(k)}.`,ans:n,hint:`The bottom says ${E(d)} pieces in all. The top says color ${G(n)}.`});
+const colorScene=(d,k)=>k%2?bar({d},{tap:1,on:{}}):pz(0,d,{tap:1,on:{}});
+const lineProb=(n,d)=>({scene:{type:'line',d,tap:1},steps:[{t:'pt',ask:`Tap where ${F(n,d)} goes.`,ans:n,hint:`0 to 1 is cut into ${E(d)} equal jumps. Count ${G(n)} jumps from 0.`,show:s=>{s.hops=n}}],end:`${G(n)} jumps of ${F(1,d)} lands on ${F(n,d,'t')}.`});
+const cmp=(a,b,c,d,hint,end)=>{const first=a*d>c*b;return {scene:bar([{d:b,label:[a,b]},{d,label:[c,d]}]),steps:[pickT('Which one is more?',[[F(a,b),first],[F(c,d),!first]],hint,{show(s){fillTwo(s,a,c)}})],fin(s){fillTwo(s,a,c)},end}};
+const fillTwo=(s,a,c)=>{s.rows[0].seg=[[a,OR]];s.rows[1].seg=[[c,BL]]};
+const same=(n,d,m)=>({scene:br(n,d,{label:[n,d]}),steps:[
+  doIt(`Here is ${F(n,d)}. Let's cut every piece into ${m}.`,`Cut into ${m}!`,s=>{s.rows[0].cut=m}),
+  num('How many small pieces are in the whole bar now?',`${F(n,d)} = ${F('?',B)}`,d*m,`Count every small piece. Each of the ${d} big pieces became ${m}.`),
+  num('How many of the small pieces are colored?',`${F(n,d)} = ${F(B,d*m)}`,n*m,`Each colored piece became ${m} small ones.`)],
+  fin(s){s.rows=[{d,seg:[[n,OR]],label:[n,d]},{d:d*m,seg:[[n*m,OR]],label:[n*m,d*m]}]},end:`${F(n,d)} and ${F(n*m,d*m)} are the <b>same amount</b>. Only the cutting changed.`});
+const match=(n,d,m)=>({scene:bar([{d,seg:[[n,OR]],label:[n,d]},{d:d*m}]),steps:[
+  num(`The bottom went from ${E(d)} to ${E(d*m)}. What was it multiplied by?`,`${d} × ${B} = ${d*m}`,m,`Count by ${d}s until you reach ${d*m}.`),
+  num(`Do the same to the top. ${G(n)} × ${m} is what?`,`${F(n,d)} = ${F(B,d*m)}`,n*m,`The bottom was multiplied by ${m}, so the top is too: ${n} × ${m}.`,{show:s=>{s.rows[1].seg=[[n*m,BL]]}})],
+  fin(s){s.rows[1]={d:d*m,seg:[[n*m,BL]],label:[n*m,d*m]}},end:`${F(n,d)} = ${F(n*m,d*m,'t')}. Top and bottom were both multiplied by ${m}.`});
+const shrink=(n,d)=>{const g=gcd(n,d);return {scene:br(n,d,{label:[n,d]}),steps:[
+  num(`What is the <b>biggest</b> number that divides both ${G(n)} and ${E(d)}?`,`${n} ÷ ${B}<span style="opacity:.35">and</span>${d} ÷ <span style="opacity:.35">?</span>`,g,`Try the number ${g}. It goes into ${n} and it goes into ${d}.`,{near:v=>v[0]>1&&n%v[0]===0&&d%v[0]===0?'That divides both. Can you find a bigger one?':v[0]===1?'1 divides everything, so it changes nothing. Look for a bigger one.':null}),
+  num(`Divide the top and the bottom by ${g}.`,`${F(n,d)} = ${F(B,B)}`,[n/g,d/g],`${n} ÷ ${g} goes on top. ${d} ÷ ${g} goes on the bottom.`)],
+  fin(s){s.rows.push({d:d/g,seg:[[n/g,BL]],label:[n/g,d/g]})},end:`${F(n,d)} = ${F(n/g,d/g,'t')}. Same amount, smaller numbers.`}};
+const LEVELS=[
+{id:'equal',title:'Equal pieces',d:'Is it cut fairly?',n:8,part:'What a fraction is',
+ intro:[{s:pz(4,4),t:'This pizza is cut into 4 <b>equal</b> pieces. Every piece is the same size. That is fair!'},{s:pz(4,4,{w:[2.6,1,.5,1]}),t:'These 4 pieces are <b>not equal</b>. Fractions only work with equal pieces.'}],
+ make(n){const D=pickN([2,3,4,5,6],n);return seq(n).map(k=>{const d=D[k],s=Math.floor(k/2),good=shape(s,d,d),bad=shape(s,d,d,{w:uneven(d)});
+  if(k%2)return {steps:[{t:'cards',ask:'Which one is cut into equal pieces?',opts:shuf([[good,1],[bad,0]]),hint:'Look for the one where every piece is the same size.'}],end:`Yes! All ${d} pieces are the same size.`};
+  const eq=Math.random()<.5;return {scene:eq?good:bad,steps:[pickT('Are all the pieces the same size?',[['Yes, equal',eq],['No, not equal',!eq]],'Look at each piece. Would it be fair to share?',{keep:1})],end:eq?`Yes. ${d} equal pieces.`:'Right. Some pieces are bigger, so it is not fair.'}})}},
+{id:'names',title:'Name the pieces',d:'Halves, thirds, fourths',n:5,
+ intro:[{s:bar([{d:2,seg:[[1,OR]]},{d:3,seg:[[1,OR]]},{d:4,seg:[[1,OR]]}]),t:`Cut into 2, each piece is a <b>half</b>. Cut into 3, each is a <b>third</b>. Cut into 4, each is a <b>fourth</b>.`},{s:bar([{d:5,seg:[[1,OR]]},{d:6,seg:[[1,OR]]},{d:8,seg:[[1,OR]]}]),t:'After that, the names sound like the number: <b>fifth</b>, <b>sixth</b>, <b>eighth</b>.'}],
+ make(n){return pickN([2,3,4,5,6,8],n).map((d,k)=>{const o=shuf([2,3,4,5,6,8].filter(x=>x!==d)).slice(0,2);return {scene:shape(k,1,d),steps:[num('How many equal pieces are there in all?',B,d,'Count every piece, colored or not.',{show:s=>{s.num=1;if(s.rows)s.rows[0].numAll=1;else{s.n=d}}}),
+   pickT(`${E(d)} equal pieces. What do we call them?`,[[names(d),1],...o.map(x=>[names(x),0])],`Count the pieces: ${d}. Which name goes with ${d}?`,{before(s){s.num=0;if(s.rows)s.rows[0].numAll=0;else s.n=1}})],end:`${E(d)} equal pieces are called ${E(names(d))}. One of them is ${F(1,d)}.`}})}},
+{id:'read',title:'Top and bottom',d:'What the two numbers mean',n:5,
+ intro:[{s:pz(3,4),q:F(3,4),t:`The <b>bottom</b> number says how many equal pieces make the whole: ${E(4)}.`},{s:pz(3,4),q:F(3,4),t:`The <b>top</b> number says how many pieces we have: ${G(3)}. We say "3 fourths".`}],
+ make(n){return shuf(combos([to(1,6),[3,4,5,6,8]],(a,d)=>a<d&&d-a<6)).slice(0,n).map(([a,d],k)=>({scene:shape(k,a,d),steps:[
+  num('How many equal pieces make the whole?',F('?',B),d,`Count <b>all</b> the pieces. That goes on the bottom.`),
+  num(`How many pieces are ${k%2?'colored':'pizza'}?`.replace('are pizza','still have pizza'),F(B,d),a,'Count only those pieces. That goes on top.')],end:`${G(a)} out of ${E(d)} equal pieces. That is ${F(a,d,'t')}.`}))}},
+{id:'color',title:'You color it',d:'Show a fraction yourself',n:6,
+ intro:[{s:br(2,3),q:F(2,3),t:`To show ${F(2,3)}, take ${E(3)} equal pieces and color ${G(2)} of them.`}],
+ make(n){return shuf(combos([to(1,7),[2,3,4,5,6,8]],(a,d)=>a<d)).slice(0,n).map(([a,d],k)=>({scene:colorScene(d,k),steps:[colorStep(a,d,k)],end:`You made ${F(a,d,'t')}!`}))}},
+{id:'unit',title:'More pieces, smaller pieces',d:'Is an eighth bigger than a third?',n:6,part:'How big is it?',
+ intro:[{s:bar([2,3,4,8].map(d=>({d,seg:[[1,OR]],label:[1,d]}))),t:'The more pieces you cut, the <b>smaller</b> each piece gets.'},{s:bar([{d:3,seg:[[1,OR]],label:[1,3]},{d:8,seg:[[1,BL]],label:[1,8]}]),t:`8 is more than 3, but ${F(1,8)} is <b>less</b> than ${F(1,3)}. Sharing with 8 people gives you a smaller piece!`}],
+ make(n){return shuf(combos([[2,3,4,5,6,8,10],[2,3,4,5,6,8,10]],(a,b)=>a!==b)).slice(0,n).map(([a,b])=>cmp(1,a,1,b,`Would you rather share with ${Math.min(a,b)} people or ${Math.max(a,b)}?`,`${F(1,Math.min(a,b))} is more. Fewer pieces means bigger pieces.`))}},
+{id:'more',title:'Which is more?',d:'Compare two fractions',n:8,
+ intro:[{s:two(3,5,2,5),t:`Same bottom means same-size pieces. So ${F(3,5)} is more than ${F(2,5)}.`},{s:two(3,4,3,8),t:`Same top means the same <b>number</b> of pieces. Fourths are bigger than eighths, so ${F(3,4)} is more.`}],
+ make(n){const s=shuf(combos([to(1,7),[3,4,5,6,8],to(1,7)],(a,d,c)=>a!==c&&a<d&&c<d)),t=shuf(combos([to(2,5),[3,4,5,6,8],[3,4,5,6,8]],(a,b,d)=>b!==d&&a<b&&a<d)),h=shuf(combos([to(1,7),[3,5,6,7,8]],(a,d)=>a<d&&2*a!==d));
+  return seq(n).map(k=>{if(k%3===0){const [a,d,c]=s[k];return cmp(a,d,c,d,`Both are ${names(d)}, so the pieces are the same size. Who has more pieces?`,`${F(Math.max(a,c),d)} is more. Same size, more pieces.`)}
+   if(k%3===1){const [a,b,d]=t[k];return cmp(a,b,a,d,`Both have ${a} pieces. Which pieces are bigger?`,`${F(a,Math.min(b,d))} is more. ${names(Math.min(b,d))[0].toUpperCase()+names(Math.min(b,d)).slice(1)} are bigger than ${names(Math.max(b,d))}.`)}
+   const [a,d]=h[k],big=2*a>d;return cmp(a,d,1,2,`Half of ${d} is ${d/2%1?`between ${Math.floor(d/2)} and ${Math.ceil(d/2)}`:d/2}. Is ${a} more than that?`,`${F(a,d)} is ${big?'more':'less'} than half.`)})}},
+{id:'line',title:'On the number line',d:'Fractions are numbers too',n:6,
+ intro:[{s:{type:'line',d:4,lab:3},t:`Fractions live <b>between</b> the whole numbers. Here 0 to 1 is cut into ${E(4)} equal jumps.`},{s:{type:'line',d:4,hops:3,p:3},q:F(3,4),t:`For ${F(3,4)}, the frog starts at 0 and makes ${G(3)} jumps.`}],
+ make(n){return shuf(combos([to(1,7),[2,3,4,5,6,8]],(a,d)=>a<d)).slice(0,n).map(([a,d])=>lineProb(a,d))}},
+{id:'whole',title:'One whole and more',d:'4/4, 5/4 and 1 1/4',n:5,
+ intro:[{s:pz(4,4),q:`${F(4,4)} = ${T(1)}`,t:`${G(4)} fourths is every piece. That is <b>1 whole</b> pizza.`},{s:pz(5,4),q:`${F(5,4)} = ${M(1,1,4,'t')}`,t:`Add one more fourth. ${F(5,4)} is 1 whole pizza and ${F(1,4)} more.`}],
+ make(n){const a=shuf([2,3,4,5,6,8]).slice(0,1).map(d=>[d,d]),b=shuf(combos([to(3,15),[2,3,4,5,6]],(x,d)=>x>d&&x%d&&x<3*d&&x<13)).slice(0,n-1);return [...a,...b].map(([x,d])=>({scene:pz(x,d),steps:[
+  num(`Each pizza is cut into ${E(names(d))}. How many ${names(d)} are there?`,F(B,d),x,`Count every piece of pizza.`,{show:s=>{s.num=1}}),unmix(x,d)],end:x===d?`${F(x,d)} is the whole thing. Top and bottom match, so it is ${T(1)}.`:`${F(x,d)} is the same as ${V(x,d)}.`}))}},
+{id:'same',title:'Same amount, new name',d:'Why 1/2 is also 2/4',n:5,part:'Same amount, different numbers',
+ intro:[{s:br(1,2,{label:[1,2]}),t:`Here is ${F(1,2)} of a bar. What happens if I cut every piece in 2?`},{s:bar([{d:2,seg:[[1,OR]],label:[1,2]},{d:4,seg:[[2,OR]],label:[2,4]}]),q:`${F(1,2)} = ${F(2,4)}`,t:'More pieces, but they are smaller. The colored part <b>did not change</b>!'}],
+ make(n){return shuf(combos([to(1,4),[2,3,4,5],[2,3,4]],(a,d,m)=>a<d&&d*m<=12&&gcd(a,d)===1)).slice(0,n).map(x=>same(...x))}},
+{id:'match',title:'Make them match',d:'2/3 = ?/12',n:6,
+ intro:[{s:bar([{d:3,seg:[[2,OR]],label:[2,3]},{d:12,seg:[[8,BL]],label:[8,12]}]),q:`${F(2,3)} = ${F(8,12)}`,t:`Cutting each piece into 4 multiplies the bottom <b>and</b> the top by 4. So ${F(2,3)} is ${F(8,12)}.`}],
+ make(n){return shuf(combos([to(1,5),[2,3,4,5,6],[2,3,4,5,6]],(a,d,m)=>a<d&&d*m<=20&&gcd(a,d)===1)).slice(0,n).map(x=>match(...x))}},
+{id:'simple',title:'Make it simpler',d:'6/8 is just 3/4',n:6,
+ intro:[{s:bar([{d:8,seg:[[6,OR]],label:[6,8]},{d:4,seg:[[3,BL]],label:[3,4]}]),q:`${F(6,8)} = ${F(3,4)}`,t:`We can go back the other way. 2 goes into both 6 and 8, so <b>divide</b> both by 2.`}],
+ make(n){return shuf(combos([to(2,14),[4,6,8,9,10,12,15,16]],(a,d)=>a<d&&gcd(a,d)>1)).slice(0,n).map(x=>shrink(...x))}},
+{id:'mix',title:'Fraction mix-up',d:'A bit of everything',n:8,part:'Put it together',
+ intro:[{s:bar([{d:4,seg:[[3,OR]],label:[3,4]},{d:8,seg:[[6,BL]],label:[6,8]}]),t:'Last step! You will color, compare, jump and match. You know all of this.'}],
+ make(n){const u=(list)=>shuf(list)[0],P=combos([to(1,7),[3,4,5,6,8]],(a,d)=>a<d),c=shuf(P).slice(0,2),l=shuf(P).slice(0,2);
+  const t=u(combos([to(2,5),[3,4,5,6,8],[3,4,5,6,8]],(a,b,d)=>b<d&&a<b)),m=u(combos([to(1,4),[2,3,4,5],[2,3,4]],(a,d,k)=>a<d&&d*k<=16&&gcd(a,d)===1)),s=u(combos([to(2,10),[4,6,8,10,12]],(a,d)=>a<d&&gcd(a,d)>1)),w=u(combos([to(4,11),[3,4,5]],(x,d)=>x>d&&x%d&&x<3*d));
+  return shuf([...c.map(([a,d],k)=>({scene:colorScene(d,k),steps:[colorStep(a,d,k)],end:`You made ${F(a,d,'t')}!`})),...l.map(x=>lineProb(...x)),cmp(t[0],t[1],t[0],t[2],`Both have ${t[0]} pieces. Which pieces are bigger?`,`${F(t[0],t[1])} is more. Its pieces are bigger.`),match(...m),shrink(...s),{scene:pz(...w),steps:[unmix(...w)],end:`${F(...w)} is the same as ${V(...w)}.`}]).slice(0,n)}}
+];
+
+/* ---------- saving, voice and sound ---------- */
+let S={passed:{},best:{},voice:true,sound:true};
+try{Object.assign(S,JSON.parse(localStorage.getItem(APP.key)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(APP.key,JSON.stringify(S))}catch(e){}};
+const synth=window.speechSynthesis;let said='',voice=null;
+const plain=h=>{const d=document.createElement('div');d.innerHTML=h;
+  d.querySelectorAll('m-').forEach(m=>{const f=m.querySelector('f-');if(f)f.before(' and ')});
+  d.querySelectorAll('f-').forEach(f=>f.replaceWith(' '+(f.getAttribute('aria-label')||'')+' '));
+  d.querySelectorAll('.story').forEach(f=>f.append('. '));
+  return d.textContent.replace(/×/g,' times ').replace(/÷/g,' divided by ').replace(/−/g,' minus ').replace(/\+/g,' plus ').replace(/=/g,' equals ').replace(/□/g,'').replace(/\.\s*\./g,'.').replace(/\s+/g,' ').replace(/ ([.,?!])/g,'$1').trim()};
+function speak(h,force){said=h;if(!synth||(!S.voice&&!force))return;try{synth.cancel();const u=new SpeechSynthesisUtterance(plain(h));u.lang='en-US';u.rate=.88;
+  voice=voice||synth.getVoices().find(v=>/^en/i.test(v.lang)&&/Samantha|Ava|Google US/.test(v.name));if(voice)u.voice=voice;synth.speak(u)}catch(e){}}
+const hush=()=>{try{synth&&synth.cancel()}catch(e){}};
+let AC=null;
+function beep(fr,dur=.09){if(!S.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume&&AC.resume();
+  fr.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+i*dur;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+dur+.02)})}catch(e){}}
+
+/* ---------- playing ---------- */
+let R=null,P=null,st=null,si=0,inp=[],at=0,ghost=false,missed=false,busy=false,timers=[];
+const later=(f,ms)=>timers.push(setTimeout(f,ms)),clear=()=>{timers.forEach(clearTimeout);timers=[]};
+const show=id=>{document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)};
+const note=(h,good)=>{$('note').innerHTML=`<span>${h||''}</span>`;$('note').className=good?'good':''};
+function start(li){clear();const lv=LEVELS[li];R={li,lv,probs:lv.make(lv.n),k:-1,ok:0,tot:0,slide:0};P=null;st=null;show('play');slide()}
+const typing=()=>st&&(st.t==='num'||st.t==='free');
+function setEq(h,cls=''){let i=-1;h=h||'';if(h&&!/^<div/.test(h))h=L(h);
+  $('eq').innerHTML=h.replace(/□/g,()=>{i++;const v=inp[i]||'',g=!v&&ghost&&st.ans?st.ans[i]:'';return `<span class="box ${cls||(typing()&&!busy&&i===at?'at':'')} ${g!==''?'gh':''}" data-b="${i}">${v||(g!==''?g:'&nbsp;')}</span>`});
+  const k=document.querySelector('[data-k="✓"]');if(k){const more=typing()&&gapAfter()>=0;k.textContent=more?'→':'✓';k.setAttribute('aria-label',more?'Next box':'Check')}}
+// next empty box to visit before checking, or -1
+function gapAfter(){if(st.t==='free')return inp[1]&&!inp[2]&&at===1?2:!inp[1]&&inp[2]&&at===2?1:-1;
+  for(let j=1;j<=st.ans.length;j++){const i=(at+j)%st.ans.length;if(i!==at&&!inp[i])return i}return -1}
+function draw(){
+  const sc=st&&st.t==='cards'?1:P&&P.scene;$('play').classList.toggle('bare',!sc);
+  if(st&&st.t==='cards'){$('scene').innerHTML='<div class="cards">'+st.opts.map(([s],i)=>`<button data-o="${i}" class="${st.state?.[i]||''}" aria-label="Picture ${i+1}">${pic(s)}</button>`).join('')+'</div>';return}
+  $('scene').innerHTML=pic(sc||null)}
+function slide(){
+  const q=R.lv.intro[R.slide];st=null;inp=[];ghost=false;P={scene:q.s};$('bar').style.width='0';
+  $('ask').innerHTML=q.t;draw();setEq(q.q);note('');
+  $('ctl').innerHTML=`<div class="row"><button class="btn go" data-go="slide">${R.slide===R.lv.intro.length-1?'My turn ›':'Next ›'}</button></div>`;speak(q.t)}
+function nextProb(){R.k++;if(R.k>=R.probs.length)return finish();P=R.probs[R.k];si=0;step()}
+function step(){
+  clear();st=P.steps[si];inp=[];ghost=false;missed=false;busy=false;at=st.t==='free'?1:0;
+  if(st.before)st.before(P.scene,P);
+  $('bar').style.width=R.k/R.probs.length*100+'%';
+  const ask=(P.story?`<span class="story">${P.story}</span>`:'')+st.ask,c=$('ctl');
+  if(typing())c.innerHTML='<div class="pad">'+['1','2','3','4','5','⌫','6','7','8','9','0','✓'].map(k=>`<button data-k="${k}" class="${k==='✓'?'ok':''}" aria-label="${k==='⌫'?'Erase':k}">${k}</button>`).join('')+'</div>';
+  else if(st.t==='pick')c.innerHTML='<div class="picks">'+st.opts.map(([h],i)=>`<button class="btn" data-o="${i}">${h}</button>`).join('')+'</div>';
+  else if(st.t==='cards')c.innerHTML='';
+  else if(st.t==='tap')c.innerHTML='<div class="row"><button class="btn go" data-go="tapDone">Done</button></div>';
+  else if(st.t==='pt')c.innerHTML='';
+  else if(st.t==='do')c.innerHTML=`<div class="row"><button class="btn go" data-go="doIt">${st.label}</button></div>`;
+  $('ask').innerHTML=ask;note('');draw();setEq(st.eq);speak(si?st.ask:ask)}
+function right(){
+  busy=true;clear();if(st.t!=='do'){R.tot++;if(!missed)R.ok++}beep([660,880]);
+  if(typing())setEq(st.eq,'ok');
+  if(st.after){st.after(P.scene,P);draw()}
+  if(si<P.steps.length-1){note(missed?'✓ That\'s it!':['✓ Yes!','✓ Good!','✓ You got it!'][rnd(0,2)],1);later(()=>{si++;step()},1000)}
+  else endProb()}
+function endProb(){
+  if(P.fin)P.fin(P.scene,P);const keep=st.t==='cards';if(!keep)draw();note('');
+  if(P.endEq){inp=[];setEq(P.endEq)}
+  $('ask').innerHTML=P.end;speak(P.end);nextBtn()}
+const nextBtn=()=>{$('ctl').innerHTML=`<div class="row"><button class="btn go" data-go="next">${R.k===R.probs.length-1?'Finish ›':'Next ›'}</button></div>`};
+function wrong(h){const again=missed;missed=true;beep([240],.16);note(h);speak(h);return again}
+function miss(h){const again=wrong(h);if(st.show&&P.scene){st.show(P.scene,P);draw()}return again}
+function check(){
+  const v=inp.map(x=>+x);
+  if(st.t==='num'){
+    if(v.length>=st.ans.length&&st.ans.every((a,i)=>inp[i]!==''&&v[i]===a))return right();
+    const near=st.near&&st.near(v);inp=[];at=0;if(near){setEq(st.eq);note(near);speak(near);return}
+    setEq(st.eq,'bad');if(miss(st.hint)){ghost=true;$('note').firstChild.innerHTML+=` <b>Copy the gray ${st.ans.length>1?'numbers':'number'}.</b>`}
+    setTimeout(()=>{if(typing()&&!busy)setEq(st.eq)},350);return}
+  const w=v[0]||0,n=v[1]||0,d=inp[2]?v[2]:1,fr=!!inp[1]&&!!inp[2];
+  if(!inp[0]&&!fr)return note('Tap a box, then type your answer.');
+  if(!fr&&(inp[1]||inp[2]))return note('The fraction needs a top and a bottom.');
+  const say=m=>{note(m);speak(m);setEq(st.eq)};
+  if(fr&&!d)return say("The bottom can't be 0.");
+  if((w*d+n)*st.d===st.n*d){
+    if(fr&&n%d===0)return say('Right amount! Now write it as a whole number.');
+    if(fr&&gcd(n,d)>1)return say('Right amount! Now make the numbers smaller.');
+    if(fr&&w&&n>d)return say('Right amount! Now take out the extra whole.');
+    return right()}
+  inp=[];at=1;const again=wrong(st.hint);setEq(st.eq,'bad');
+  if(again||st.once){busy=true;R.tot++;P.scene=st.work;draw();setEq('');note('Here is how it works. Compare it with yours.');nextBtn()}
+  else setTimeout(()=>{if(typing()&&!busy)setEq(st.eq)},350)}
+function key(k){
+  if(!typing()||busy)return;const v=inp[at]||'';
+  if(k==='⌫')inp[at]=v.slice(0,-1);
+  else if(k==='✓'){const g=gapAfter();if(g>=0){if(!v&&st.t==='num')return;at=g;return setEq(st.eq)}if(st.t==='num'&&!v)return;return check()}
+  else if(v.length<3)inp[at]=v+k;
+  setEq(st.eq)}
+function choose(i,el){
+  if(busy||!st)return;st.state=st.state||{};
+  if(st.opts[i][1]){st.state[i]='yes';el.classList.add('yes');right()}else{st.state[i]='no';el.classList.add('no');miss(st.hint)}}
+function tap(i){
+  if(busy||!st)return;const s=P.scene;
+  if(st.t==='tap'){const k=st.eat?'eaten':'on';s[k]=s[k]||{};if(st.eat&&i>=s.n)return;s[k][i]=!s[k][i];if(s.type==='bars')s.rows[0].seg=seq(s.rows[0].d).map(j=>[1,s.on[j]?OR:null]);note('');beep([520],.06);draw()}
+  else if(st.t==='pt'){s.p=i;if(i===st.ans){s.hops=i;draw();return right()}draw();miss(st.hint);s.hops=null}}
+const act={
+  slide(){R.slide++;R.slide<R.lv.intro.length?slide():nextProb()},next:()=>nextProb(),
+  doIt(){if(!busy)right()},
+  tapDone(){if(busy)return;const s=P.scene,c=Object.values((st.eat?s.eaten:s.on)||{}).filter(Boolean).length;if(c===st.ans)return right();
+    miss(`You ${st.eat?'took':'colored'} ${c}. ${st.hint}`)}};
+$('play').addEventListener('click',e=>{
+  const b=e.target.closest('[data-go],[data-k],[data-o],[data-i],[data-b]');if(!b)return;const d=b.dataset;
+  if(d.k)key(d.k);else if(d.o!=null)choose(+d.o,b);else if(d.b!=null){if(typing()&&!busy){at=+d.b;setEq(st.eq)}}else if(d.i!=null)tap(+d.i);else act[d.go]()});
+addEventListener('keydown',e=>{if(!$('play').classList.contains('on'))return;
+  if(/^\d$/.test(e.key))key(e.key);else if(e.key==='Backspace')key('⌫');else if(e.key==='Escape')home();
+  else if(/^(\/|Arrow(Right|Left|Up|Down))$/.test(e.key)&&typing()&&!busy){e.preventDefault();const n=st.t==='free'?3:st.ans.length;at=(at+(/Left|Up/.test(e.key)?n-1:1))%n;setEq(st.eq)}
+  else if(e.key==='Enter'){if(typing()&&!busy){e.preventDefault();key('✓')}else if(!(document.activeElement&&document.activeElement.closest('#play button'))){const g=document.querySelector('#ctl .go');if(g)g.click()}}});
+function finish(){
+  clear();const li=R.li,lv=R.lv,pct=Math.round(R.ok/R.tot*100),pass=pct>=80,last=li===LEVELS.length-1;
+  if(pass)S.passed[lv.id]=true;S.best[lv.id]=Math.max(S.best[lv.id]||0,pct);save();
+  const stars=pct===100?3:pass?2:1;
+  $('dPic').innerHTML=`<svg viewBox="0 0 180 80" role="img" aria-label="${stars} of 3 stars">${[0,1,2].map(i=>`<use href="#star" transform="translate(${36+54*i} ${i===1?34:46}) scale(${i===1?2.7:2.2})" ${i<stars?'':'opacity=".18"'}/>`).join('')}</svg>`;
+  $('dTitle').textContent=pct===100?'Perfect!':pass?'Great job!':'Good try!';
+  $('dScore').textContent=`${R.ok} of ${R.tot} right on the first try`;
+  const m=!pass?"Let's do this one again. It gets easier each time.":last?APP.done:`You finished "${lv.title}". Next is "${LEVELS[li+1].title}".`;
+  $('dMsg').textContent=m;$('dMsg').className='msg'+(pass?'':' try');
+  $('dNext').textContent=!pass?'Try again ›':last?'All steps ›':'Next step ›';
+  $('dNext').onclick=()=>!pass?start(li):last?home():start(li+1);
+  $('dAgain').style.display=pass?'':'none';$('dAgain').onclick=()=>start(li);
+  if(pass)beep([523,659,784,1047],.12);show('done');speak($('dTitle').textContent+' '+m)}
+function home(){clear();hush();R=null;st=null;show('home');
+  const ni=LEVELS.findIndex(l=>!S.passed[l.id]),all=ni<0,lv=LEVELS[all?LEVELS.length-1:ni],nx=all&&APP.next;
+  $('hT').textContent=APP.title;$('hS').textContent=APP.sub;
+  $('nextBtn').innerHTML=`<div><small>${all?`All ${LEVELS.length} steps finished!`:ni?'Next up':'Start here'}</small><b>${nx?nx.label:lv.title}</b>${nx?'':`<small>${lv.d}</small>`}</div><i>›</i>`;
+  $('nextBtn').onclick=()=>{if(!nx)return start(all?LEVELS.length-1:ni);const a=document.createElement('a');a.href=nx.url;if(/^http/.test(nx.url))a.target='_blank';document.body.append(a);a.click();a.remove()};
+  $('levels').innerHTML=LEVELS.map((l,i)=>`${l.part||!i?`<h2>${l.part||'All the steps'}</h2>`:''}<button class="lv ${S.passed[l.id]?'done':''}" data-l="${i}"><span class="n">${S.passed[l.id]?'✓':i+1}</span><span><b>${l.title}</b><small>${l.d}</small></span></button>`).join('');
+  for(const [id,k] of [['voiceSeg','voice'],['soundSeg','sound']])for(const b of $(id).children){b.classList.toggle('on',(b.dataset.v==='1')===S[k]);b.setAttribute('aria-pressed',(b.dataset.v==='1')===S[k])}}
+$('levels').onclick=e=>{const b=e.target.closest('[data-l]');if(b)start(+b.dataset.l)};
+$('quit').onclick=$('dHome').onclick=home;$('say').onclick=()=>speak(said,true);
+$('voiceSeg').onclick=e=>{if(e.target.dataset.v){S.voice=e.target.dataset.v==='1';save();home()}};
+$('soundSeg').onclick=e=>{if(e.target.dataset.v){S.sound=e.target.dataset.v==='1';save();home();beep([660])}};
+let sure=0;$('reset').onclick=e=>{if(!sure){sure=1;e.target.textContent='Erase all progress? Tap again to confirm';setTimeout(()=>{sure=0;e.target.textContent='Start over from step 1'},4000)}else{S.passed={};S.best={};save();sure=0;e.target.textContent='Start over from step 1';home()}};
+if(!synth){$('voiceRow').style.display='none';$('say').style.display='none'}
+window.__fx={LEVELS,plain,start,get st(){return st},get P(){return P},get R(){return R},get busy(){return busy}};
+home();
+
+}
+</script>
+<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
+</body>
+</html>

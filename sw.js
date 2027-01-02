@@ -1,5 +1,5 @@
-const CACHE='math-drills-v6';
-const FILES=['./','./index.html','./meetmult.html','./times.html','./addition.html','./subtraction.html','./division.html','./longmult.html','./longdiv.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
+const CACHE='math-drills-v8';
+const FILES=['./','./index.html','./meetmult.html','./times.html','./addition.html','./subtraction.html','./division.html','./placevalue.html','./longadd.html','./longsub.html','./longmult.html','./longdiv.html','./meetfrac.html','./addfrac.html','./subfrac.html','./muldivfrac.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{

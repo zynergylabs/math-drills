@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Math Drills">
+<meta name="theme-color" content="#FFF7EC">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Meet Place Value</title>
+<meta name="claude:search" content="A children's math app about place value. Twelve short steps use base-ten blocks and a colored chart for ones, tens, hundreds and thousands, ending with trading ten ones for a ten. Questions can be read aloud and there is no timer. Bright, rounded, cream and orange look. Also: tens and ones, expanded form, regrouping.">
+<style>
+:root{color-scheme:light;--bg:#FFF7EC;--card:#fff;--ink:#2A2838;--muted:#6E687D;--line:#EFE4D4;--accent:#FF7A3D;--accent2:#FFB547;--blue:#4C7DFF;--green:#22B573;--red:#D93A40;--gray:#E6DFD3;
+--cg:#C8440B;--ce:#2C59D6;--ct:#0B7A4A}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Fredoka",ui-rounded,"SF Pro Rounded",system-ui,-apple-system,Roboto,sans-serif}
+body{-webkit-user-select:none;user-select:none;touch-action:manipulation}
+button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
+.screen{display:none;max-width:560px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom))}
+.screen.on{display:block}
+h1{font-size:32px;line-height:1.1;margin:4px 0 6px;font-weight:700}
+h2{font-size:18px;margin:26px 0 10px;font-weight:600;color:var(--muted)}
+.sub{color:var(--muted);margin:0 0 16px;font-size:16px;line-height:1.4}
+.nav a{display:inline-block;color:var(--muted);text-decoration:none;font-size:17px;font-weight:600;padding:8px 8px 8px 0}
+.next{width:100%;text-align:left;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#3A1600;border-radius:22px;padding:18px 20px;box-shadow:0 6px 0 #D85A22;display:flex;align-items:center;gap:14px}
+.next:active{transform:translateY(4px);box-shadow:0 2px 0 #D85A22}
+.next small{display:block;font-size:15px;font-weight:500}.next b{display:block;font-size:26px;line-height:1.15;font-weight:700}
+.next i{margin-left:auto;font-size:34px;font-style:normal;font-weight:700}
+.lv{width:100%;display:flex;align-items:center;gap:14px;text-align:left;background:var(--card);border-radius:18px;padding:11px 14px;margin-bottom:10px;box-shadow:0 3px 0 var(--line)}
+.lv:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.lv .n{flex:none;width:42px;height:42px;border-radius:50%;background:var(--gray);display:grid;place-items:center;font-size:20px;font-weight:700}
+.lv.done .n{background:var(--ct);color:#fff}
+.lv b{display:block;font-size:19px;font-weight:600}.lv small{color:var(--muted);font-size:15px}
+.set{display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:17px}
+.seg{display:inline-flex;background:var(--card);border-radius:14px;padding:3px;box-shadow:0 2px 0 var(--line)}
+.seg button{min-height:44px;padding:0 18px;border-radius:11px;font-size:16px;font-weight:600}.seg .on{background:var(--ink);color:#fff}
+.link{color:var(--muted);font-size:16px;text-decoration:underline;padding:12px 0}
+details{background:var(--card);border-radius:18px;padding:4px 16px;margin-top:22px;box-shadow:0 3px 0 var(--line);line-height:1.45}
+summary{font-size:18px;font-weight:600;padding:12px 0;cursor:pointer}details p{margin:0 0 12px;font-size:16px}
+.btn{background:var(--ce);color:#fff;font-size:22px;font-weight:600;min-height:60px;padding:0 22px;border-radius:18px;box-shadow:0 4px 0 #1F43A6;flex:1}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #1F43A6}
+.btn.alt{background:var(--card);color:var(--ink);box-shadow:0 4px 0 var(--line)}
+.btn.go{background:var(--ct);box-shadow:0 4px 0 #075634}
+.row{display:flex;gap:12px;margin-top:14px}
+/* play */
+#play{padding:0;height:100dvh;max-width:680px}
+#play.on{display:flex;flex-direction:column}
+.top{flex:none;display:flex;align-items:center;gap:10px;padding:max(12px,env(safe-area-inset-top)) 16px 4px}
+.ic{flex:none;width:46px;height:46px;border-radius:14px;background:var(--card);box-shadow:0 2px 0 var(--line);display:grid;place-items:center;font-size:26px;line-height:1}
+.ic svg{width:26px;height:26px}
+.prog{flex:1;height:14px;background:var(--gray);border-radius:8px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+#ask{flex:none;text-align:center;font-size:clamp(21px,5.6vw,28px);font-weight:600;line-height:1.25;padding:8px 18px 4px;text-wrap:balance}
+#ask .story{display:block;background:var(--card);border-radius:20px;padding:14px 16px;margin-bottom:10px;box-shadow:0 3px 0 var(--line);font-weight:500}
+g-{color:var(--cg);font-weight:700}e-{color:var(--ce);font-weight:700}t-{color:var(--ct);font-weight:700}
+#scene{flex:1;min-height:90px;padding:4px 16px;display:flex;align-items:center;justify-content:center}
+#scene>svg{width:100%;height:100%;max-height:440px}
+#eq{flex:none;text-align:center;font-size:clamp(26px,8vw,42px);font-weight:700;line-height:1.2;min-height:1.35em;padding:0 10px}
+#eq.words{font-size:clamp(23px,6.6vw,34px)}
+.box{display:inline-block;min-width:1.7em;border:3px dashed #B9AE9C;border-radius:12px;background:var(--card);padding:0 .2em;min-height:1.25em;vertical-align:middle}
+.box.ok{border:3px solid var(--ct);color:var(--ct)}.box.bad{border-color:var(--red);animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-4px)}}
+#note{flex:none;text-align:center;font-size:18px;font-weight:500;line-height:1.3;min-height:48px;padding:4px 18px;display:grid;place-items:center;color:var(--cg)}
+#note.good{color:var(--ct);font-weight:600}
+#ctl{flex:none;padding:4px 16px max(16px,env(safe-area-inset-bottom));min-height:148px;display:flex;flex-direction:column;justify-content:flex-end}
+.pad{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.pad button{height:62px;border-radius:16px;background:var(--card);font-size:28px;font-weight:600;box-shadow:0 4px 0 var(--line)}
+.pad button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.pad .ok{background:var(--ct);color:#fff;box-shadow:0 4px 0 #075634}
+.picks{display:flex;gap:12px}.picks .btn{background:var(--card);color:var(--ink);box-shadow:0 4px 0 var(--line);min-height:76px;font-size:clamp(20px,6vw,30px);padding:0 8px}
+.no{opacity:.35;pointer-events:none}.yes{background:#D6F5E6!important;box-shadow:0 0 0 4px var(--ct)!important}
+.cards{width:100%;height:100%;display:grid;gap:12px;grid-auto-rows:minmax(0,1fr)}
+.cards button{background:var(--card);border-radius:22px;box-shadow:0 4px 0 var(--line);padding:8px}.cards svg{width:100%;height:100%;display:block}
+@media(min-width:600px){.cards{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);max-height:330px}}
+.dial{display:flex;gap:12px;margin-bottom:12px}.dial>div{flex:1;text-align:center;font-size:17px;font-weight:600;color:var(--muted)}
+.dial p{margin:4px 0 0;display:flex;align-items:center;justify-content:space-between;background:var(--card);border-radius:18px;padding:5px}
+.dial p b{font-size:30px;color:var(--ink)}.dial button{width:52px;height:52px;border-radius:14px;background:var(--gray);font-size:30px;font-weight:700}
+#scene [data-i]{cursor:pointer}
+.pop{animation:pop .25s}@keyframes pop{0%{transform:scale(.3)}}
+.turn{transition:transform 1.1s ease-in-out}
+@media(max-height:620px){.pad button{height:48px}#ctl{min-height:112px}#note{min-height:30px;font-size:16px}.btn{min-height:50px}.picks .btn{min-height:56px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#done{text-align:center}#done svg{width:min(100%,360px);height:170px;margin-top:10px}#done h1{font-size:36px}
+.msg{background:#DDF5E9;color:#075634;border-radius:18px;padding:16px;font-size:19px;font-weight:500;line-height:1.35}.msg.try{background:#FFE9D9;color:#8A3208}
+.c0{color:#2C59D6}.c1{color:#0B7A4A}.c2{color:#B93E08}.c3{color:#7038B8}
+#scene{gap:10px;overflow:hidden}#scene.stack{flex-direction:column}
+#scene svg{display:block;width:100%;height:100%}
+#scene .part{display:flex;justify-content:center;align-items:center;height:100%;max-height:100%}
+#scene.stack .part{width:100%}
+#scene text{font-family:inherit}
+#eq small{font-size:.6em;font-weight:500;color:var(--muted)}
+.cards button{height:100%}
+.mini{display:grid;gap:8px;margin-bottom:10px}
+.mini p{margin:0;display:flex;align-items:center;gap:8px;justify-content:space-between;background:var(--card);border-radius:16px;padding:4px}
+.mini.n3{grid-template-columns:repeat(3,1fr)}.mini.n2{grid-template-columns:repeat(2,1fr)}
+.mini div{text-align:center;font-weight:600;font-size:16px}
+.mini button{width:44px;height:44px;border-radius:12px;background:var(--gray);font-size:26px;font-weight:700;flex:none}
+.mini p b{font-size:24px}
+@media(max-width:400px){.mini p{gap:0}.mini button{width:40px}}
+.nav{display:flex;justify-content:space-between}
+.new{animation:nw .7s}@keyframes nw{0%{opacity:0}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="star"><path d="M0-11 3.2-3.8 11-3.2 5 2 7 10 0 5.8-7 10-5 2-11-3.2-3.2-3.8Z" fill="#FFC21F" stroke="#D99A00" stroke-width="1.2" stroke-linejoin="round"/></g></defs></svg>
+<section id="home" class="screen on">
+  <div class="nav"><a href="index.html">‹ Menu</a></div>
+  <h1>Meet Place Value</h1>
+  <p class="sub">Find out what each digit is worth. No timer, so take your time.</p>
+  <button class="next" id="nextBtn"></button>
+  <div id="levels"></div>
+  <h2>Settings</h2>
+  <div class="set" id="voiceRow"><span>Read questions aloud</span><div class="seg" id="voiceSeg"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
+  <div class="set"><span>Sounds</span><div class="seg" id="soundSeg"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
+  <button class="link" id="reset">Start over from step 1</button>
+  <details><summary>For grown-ups</summary>
+    <p>The one idea to listen for: <b>ten of something makes one of the next size up</b>. In every step ones are blue, tens are green, hundreds are orange and thousands are purple. Long addition, long subtraction and long multiplication use the same colors.</p>
+    <p>Steps 11 and 12 (trading up and trading down) are what carrying and borrowing really are. If those feel easy, long addition and subtraction will make sense.</p>
+    <p>Away from the screen, use dimes and pennies. Ask for 34 cents, then ask for it a different way, such as 2 dimes and 14 pennies.</p>
+    <p>A step is finished when 80% of the answers are right on the first try. One or two steps a day is plenty.</p>
+  </details>
+</section>
+
+<section id="play" class="screen">
+  <div class="top"><button class="ic" id="quit" aria-label="Back to all steps">×</button><div class="prog"><i id="bar"></i></div>
+    <button class="ic" id="say" aria-label="Read it aloud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9Z" fill="currentColor"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg></button></div>
+  <div id="ask" aria-live="polite"></div>
+  <div id="scene"></div>
+  <div id="eq"></div>
+  <div id="note" aria-live="polite"></div>
+  <div id="ctl"></div>
+</section>
+
+<section id="done" class="screen">
+  <div id="dPic"></div><h1 id="dTitle"></h1><p class="sub" id="dScore"></p>
+  <div class="msg" id="dMsg"></div>
+  <div class="row"><button class="btn go" id="dNext"></button></div>
+  <div class="row"><button class="btn alt" id="dAgain">Play again</button><button class="btn alt" id="dHome">All steps</button></div>
+</section>
+
+<script>
+{
+const KEY='pval-v1',NEXT=["long addition","longadd.html"],WIN="You know place value! Next stop: long addition.";
+let st=null,input='',cellState='';
+const $=i=>document.getElementById(i);
+let S={passed:{},best:{},voice:true,sound:true};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),seq=n=>Array.from({length:n},(_,i)=>i);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const fmt=n=>Number(n).toLocaleString('en-US'),B='□';
+const ONE=['one','ten','hundred','thousand'],NAME=['ones','tens','hundreds','thousands'];
+const C=(p,h)=>`<b class="c${Math.min(p,3)}">${h}</b>`;              // text in the colour of its place
+const many=(n,p)=>C(p,`${n} ${n===1?ONE[p]:NAME[p]}`);               // "3 tens"
+const dig=n=>String(n).split('').reverse().map(Number);              // digits by place, ones first
+const num=(ask,eq,ans,hint,x)=>({t:'num',ask,eq,ans,hint,...x});
+const pick=(ask,opts,hint,x)=>({t:'pick',ask,opts,hint,...x});       // opts: [html, right?]
+const act=(ask,label,x)=>({t:'act',ask,label,...x});
+/* n different random problems; make(k) returns {key,...} */
+const uniq=(n,f)=>{const seen=new Set();return seq(n).map(k=>{let r,t=0;do r=f(k);while(seen.has(r.key)&&++t<60);seen.add(r.key);return r})};
+const until=(f,ok)=>{for(;;){const v=f();if(ok(...v))return v}};
+
+/* ---------- pictures ---------- */
+const FILL=['#4C7DFF','#22B573','#FF7A3D','#9B5DE5'],TINT=['#E8EFFF','#E3F6EC','#FFEBDD','#F1E8FC'],DARK=['#2C59D6','#0B7A4A','#B93E08','#7038B8'],SOFT=['#9DB8FF','#86D9B2','#FFB48F','#CDAAF2'];
+const svg=(w,h,body,label,max)=>({w,h,max,html:`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${body}</svg>`});
+const CU=8; // one small cube; a ten is 10 of them, a hundred is 100
+const cube=(x,y,f,e,s=CU)=>`<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="1.5" fill="${f}" stroke="${e}" stroke-width="1"/>`;
+const rod=(x,y,f,e)=>`<rect x="${x}" y="${y}" width="${CU}" height="80" rx="1.5" fill="${f}" stroke="${e}" stroke-width="1"/><path d="${seq(9).map(i=>`M${x} ${y+8*i+8}h8`).join('')}" stroke="${e}" stroke-width=".8"/>`;
+const flat=(x,y,f,e)=>`<rect x="${x}" y="${y}" width="80" height="80" rx="2" fill="${f}" stroke="#fff" stroke-width="3"/><rect x="${x}" y="${y}" width="80" height="80" rx="2" fill="${f}" stroke="${e}" stroke-width="1.4"/><path d="${seq(9).map(i=>`M${x} ${y+8*i+8}h80M${x+8*i+8} ${y}v80`).join('')}" stroke="${e}" stroke-width=".5"/>`;
+/* place value mat with blocks. rows: [[ones,tens,hundreds],...]; cap: most of each there will ever be; take:{p:n} crossed out; hi: lit column; pop: place that just got a new block */
+const mat=(rows,cap,x)=>({rows,cap,...x});
+function matPic(m){
+  const P=m.cap.length,wid=[n=>Math.max(50,Math.ceil(n/5)*14+14),n=>Math.max(52,n*12+14),n=>80+(n-1)*15+16],RH=94,H=22+m.rows.length*RH;
+  let x=0,out='';
+  for(let p=P-1;p>=0;p--){
+    const w=wid[p](m.cap[p]);
+    out+=`<rect x="${x+2}" y="0" width="${w-4}" height="${H}" rx="10" fill="${TINT[p]}" ${m.hi===p?`stroke="${DARK[p]}" stroke-width="3"`:''}/><text x="${x+w/2}" y="15" text-anchor="middle" font-size="12" font-weight="600" fill="${DARK[p]}">${NAME[p]}</text>`;
+    m.rows.forEach((r,ri)=>{const n=r[p]||0,y=22+ri*RH+4,tk=(m.take&&!ri&&m.take[p])||0;
+      for(let i=0;i<n;i++){const gone=i>=n-tk,f=ri?SOFT[p]:FILL[p],e=DARK[p];
+        const bx=p===0?x+9+Math.floor(i/5)*14:p===1?x+9+i*12:x+8+i*15,by=p===0?y+4+(i%5)*15:y;
+        const g=p===0?cube(bx,by,f,e,10):p===1?rod(bx,by,f,e):flat(bx,by,f,e);
+        out+=`<g ${gone?'opacity=".35"':''} class="${m.pop===p&&!ri&&i===n-1?'new':''}">${g}</g>`+(gone?`<path d="M${bx-1} ${by-1}l${p===0?12:10} ${p===0?12:82}" stroke="#D93A40" stroke-width="2.4" stroke-linecap="round"/>`:'')}});
+    x+=w}
+  return svg(x,H,out,'Blocks: '+m.rows.map(r=>r.map((n,p)=>`${n||0} ${NAME[p]}`).reverse().join(', ')).join(' and '),1.75)}
+/* loose cubes waiting to be bundled */
+function loosePic(l){return svg(250,104,seq(l.t).map(i=>rod(8+i*13,12,FILL[1],DARK[1])).join('')+seq(l.n).map(i=>cube(l.pos[i][0],l.pos[i][1],FILL[0],DARK[0],11)).join(''),`${l.t} bundles of ten and ${l.n} loose cubes`,1.9)}
+const scatter=n=>shuf(seq(40)).slice(0,n).map(i=>[62+(i%8)*23+rnd(-4,4),6+Math.floor(i/8)*20+rnd(-3,3)]);
+/* digits under their place names */
+const isCell=(r,p)=>st&&st.cell&&st.cell[0]===r&&st.cell[1]===p;
+const box=(cx,cy,w,h,fs)=>{const c=cellState;return `<rect x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}" rx="9" fill="#fff" stroke="${c==='bad'?'#D93A40':c==='ok'?'#0B7A4A':'#2A2838'}" stroke-width="3" ${c==='ok'?'':'stroke-dasharray="6 4"'}/><text x="${cx}" y="${cy+fs*.35}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="${c==='ok'?'#0B7A4A':'#2A2838'}">${input}</text>`};
+function chartPic(c){const n=c.d.length,w=70;return svg(n*w,92,c.d.map((d,p)=>{const x=(n-1-p)*w;
+  return `<rect x="${x+3}" y="2" width="${w-6}" height="88" rx="13" fill="${TINT[p]}" ${c.hi===p?`stroke="${DARK[p]}" stroke-width="3.5"`:''}/><text x="${x+w/2}" y="19" text-anchor="middle" font-size="11.5" font-weight="600" fill="${DARK[p]}">${NAME[p]}</text>`+(isCell('chart',p)?box(x+w/2,56,44,52,38):`<text x="${x+w/2}" y="71" text-anchor="middle" font-size="44" font-weight="700" fill="${d==null?'#B9AE9C':DARK[p]}">${d==null?'?':d}</text>`)}).join(''),'Place value chart',1.5)}
+/* column sum. rows: digits by place; carry / alt: small digits on top; res: answer digits */
+function colPic(c){
+  const W=c.W,cw=44,rh=44,L=32,top=c.plain?6:50,n=c.rows.length,cx=p=>L+(W-1-p)*cw+cw/2,H=top+n*rh+10+(c.plain?0:rh+4);let o='';
+  for(let p=0;p<W;p++){const on=c.act===p;if(!c.plain)o+=`<rect x="${cx(p)-cw/2+1}" y="0" width="${cw-2}" height="${H}" rx="9" fill="${on?'#FFE3A8':TINT[Math.min(p,3)]}"/><text x="${cx(p)}" y="14" text-anchor="middle" font-size="12" font-weight="700" fill="${DARK[Math.min(p,3)]}">${['O','T','H','Th','TTh'][p]}</text>`;
+    const sm=c.op==='+'?c.carry&&c.carry[p]:c.alt&&c.alt[p],r=c.op==='+'?'carry':'alt';
+    if(isCell(r,p))o+=box(cx(p),34,30,28,21);
+    else if(sm!=null)o+=`<text x="${cx(p)}" y="42" text-anchor="middle" font-size="22" font-weight="700" fill="#B93E08">${sm}</text>`}
+  c.rows.forEach((r,ri)=>{const y=top+ri*rh;for(let p=0;p<W;p++){if(isCell('row'+ri,p)){o+=box(cx(p),y+rh/2,34,38,30);continue}
+    if(r[p]==null)continue;const cut=!ri&&c.alt&&c.alt[p]!=null;
+    o+=`<text x="${cx(p)}" y="${y+35}" text-anchor="middle" font-size="35" font-weight="700" fill="${cut?'#8C8597':'#2A2838'}">${r[p]}</text>`+(cut?`<path d="M${cx(p)-14} ${y+34}L${cx(p)+14} ${y+10}" stroke="#D93A40" stroke-width="3.5" stroke-linecap="round"/>`:'')}});
+  o+=`<text x="${L/2}" y="${top+(n-1)*rh+34}" text-anchor="middle" font-size="32" font-weight="700" fill="#6E687D">${c.op}</text><rect x="4" y="${top+n*rh+3}" width="${L+W*cw-6}" height="4" rx="2" fill="#2A2838"/>`;
+  if(!c.plain){const y=top+n*rh+12,ps=Object.keys(c.res||{}).map(Number),hiP=Math.max(...ps.filter(p=>c.res[p]),0);
+    for(let p=0;p<W;p++)if(isCell('res',p))o+=box(cx(p),y+rh/2,34,38,30);
+      else if(c.res&&c.res[p]!=null)o+=`<text x="${cx(p)}" y="${y+35}" text-anchor="middle" font-size="35" font-weight="700" fill="${p>hiP?'#B9AE9C':'#0B7A4A'}">${c.res[p]}</text>`}
+  return svg(L+W*cw,H,o,'Column '+(c.op==='+'?'addition':'subtraction'),c.plain?1.5:1.45)}
+function pics(s){const a=[];if(!s)return a;if(s.col)a.push(colPic(s.col));if(s.loose)a.push(loosePic(s.loose));if(s.mat)a.push(matPic(s.mat));if(s.chart)a.push(chartPic(s.chart));if(s.charts)s.charts.forEach(c=>a.push(chartPic(c)));return a}
+
+/* ---------- column problems, one step at a time ---------- */
+const colOf=(op,nums,W)=>({op,rows:nums.map(dig),W:W||Math.max(...nums.map(n=>dig(n).length)),carry:{},alt:{},res:{}});
+function addSteps(nums,o={}){
+  const tot=nums.reduce((a,b)=>a+b),len=Math.max(...nums.map(n=>dig(n).length)),D=nums.map(dig),col=colOf('+',nums,dig(tot).length),steps=[],scene={col};
+  if(o.blocks)scene.mat=mat(D.map(d=>[d[0],d[1]]),[18,9]);
+  let cy=0;
+  for(let p=0;p<len;p++){
+    const t=D.map(d=>d[p]).filter(d=>d!=null),had=cy,terms=had?[had,...t]:t,sum=terms.reduce((a,b)=>a+b),last=p===len-1,big=sum>9,d=sum%10,up=Math.floor(sum/10);
+    const before=s=>{s.col.act=p;if(s.mat){s.mat.hi=p;s.mat.pop=null}};
+    const merge=s=>{if(!s.mat)return;const r=s.mat.rows;r[0][p]=sum;r[1][p]=0};
+    if(terms.length===1)steps.push(num(`There's only ${many(sum,p)}. What goes in the answer?`,`${sum} + 0 = ${B}`,sum,`Nothing is being added to the ${sum}, so it stays the same.`,{before,after:s=>{s.col.res[p]=sum}}));
+    else steps.push(num(`Add the ${C(p,NAME[p])}.`+(had?` Start with the ${had} you carried.`:''),`${terms.join(' + ')} = ${B}`,sum,
+      v=>had&&v===sum-had?`Almost! Don't forget the ${had} you carried.`:terms.length>2?`${terms[0]} + ${terms[1]} is ${terms[0]+terms[1]}. Then add ${terms.slice(2).join(', then ')}.`:sum>10&&Math.max(...terms)<10?`Make a ten first. ${Math.max(...terms)} needs ${10-Math.max(...terms)} more to make 10.`:`Start at ${Math.max(...terms)} and count up ${Math.min(...terms)}.`,
+      {before,after:s=>{merge(s);if(!big)s.col.res[p]=sum;else if(last){s.col.res[p]=d;s.col.res[p+1]=up}},ok:big&&last?`This is the last column, so write all of ${sum}.`:''}));
+    if(big&&!last){
+      const trade=s=>{s.col.carry[p+1]=up;if(s.mat){const r=s.mat.rows;r[0][p]=d;r[0][p+1]+=up;s.mat.pop=p+1}};
+      steps.push(num(`${sum} ${NAME[p]} won't fit in one place. Which digit stays in the ${C(p,NAME[p])}?`,'',d,v=>(v===up?`The ${up} means ${many(up,p+1)}, so it moves over. `:'')+`${sum} ${NAME[p]} is ${many(up,p+1)} and ${many(d,p)}. The ${NAME[p]} stay here.`,
+        {before,cell:['res',p],after:s=>{s.col.res[p]=d;if(!o.carry)trade(s)},ok:o.carry?'':`Carry ${many(up,p+1)}.`}));
+      if(o.carry)steps.push(num(`How many ${C(p+1,NAME[p+1])} do you carry?`,'',up,`${sum} ${NAME[p]} is ${many(up,p+1)} and ${many(d,p)}. Carry the ${NAME[p+1]} to the next column.`,{before,cell:['carry',p+1],after:trade}));
+      cy=up;
+    }else cy=0;
+  }
+  return {key:nums.join(),scene,steps,end:`${nums.map(fmt).join(' + ')} = ${fmt(tot)}`,eqEnd:1};
+}
+function subSteps(A,X,o={}){
+  const a=dig(A),b=dig(X),cur=a.slice(),len=a.length,steps=[],scene={col:colOf('−',[A,X])};
+  if(o.blocks)scene.mat=mat([[a[0],a[1]]],[18,9]);
+  for(let p=0;p<len;p++){
+    const need=cur[p]<(b[p]||0),last=p===len-1,have=cur[p];
+    const before=s=>{s.col.act=p;if(s.mat){s.mat.hi=p;s.mat.pop=null}};
+    if(b[p]==null){ // nothing underneath
+      if(last&&!have)continue;
+      steps.push(num(`There's nothing to take away from the ${C(p,NAME[p])}. What goes in the answer?`,`${have} − 0 = ${B}`,have,`Taking away nothing leaves ${have}.`,{before,after:s=>{s.col.res[p]=have}}));continue}
+    if(o.decide&&!last)steps.push(pick(`Look at the ${C(p,NAME[p])}. Can you take ${b[p]} from ${have}?`,[['Yes',!need],['No, borrow',need]],need?`${have} is smaller than ${b[p]}. There aren't enough ${NAME[p]}.`:`${have} is ${have===b[p]?'the same as':'bigger than'} ${b[p]}, so there are enough.`,{before}));
+    if(need){
+      let q=p+1;while(!cur[q])q++;
+      const hq=cur[q],far=q>p+1;
+      steps.push(num((far?`There are no ${C(p+1,NAME[p+1])} to borrow, so go to the ${C(q,NAME[q])}. `:'')+`Borrow ${many(1,q)} from the ${hq}. How many ${NAME[q]} are left?`,'',hq-1,`You had ${many(hq,q)}. Take one away: ${hq} − 1.`,
+        {before,cell:['alt',q],after:s=>{s.col.alt[q]=hq-1;if(far)s.col.alt[q-1]=10;if(s.mat){const r=s.mat.rows[0];r[1]--;r[0]+=10}},ok:far?`${many(1,q)} is ${many(10,q-1)}.`:''}));
+      cur[q]=hq-1;
+      for(let j=q-1;j>p;j--){const jj=j;steps.push(num(`Now there are ${many(10,j)}. Borrow 1 of them. How many ${NAME[j]} are left?`,'',9,`10 − 1. One ${ONE[j]} goes to the ${NAME[j-1]}.`,{before,cell:['alt',j],after:s=>{s.col.alt[jj]=9;if(jj-1>p)s.col.alt[jj-1]=10}}));cur[j]=9}
+      steps.push(num(`${many(1,p+1)} is ${many(10,p)}. Put them with the ${have} you have.`,`10 + ${have} = ${B}`,10+have,`10 and ${have} more.`,{before,after:s=>{s.col.alt[p]=10+have}}));
+      cur[p]=10+have;
+    }
+    const top=cur[p],r=top-b[p],lead=last&&!r;
+    steps.push(num(`Take away the ${C(p,NAME[p])}.`,`${top} − ${b[p]} = ${B}`,r,v=>!need&&a[p]!==top&&v===a[p]-b[p]?`You lent one away, so the ${a[p]} is now ${top}.`:top===b[p]?`They're the same, so nothing is left.`:top>10?`Go down to 10 first: ${top} − ${top-10} = 10. Then take away ${b[p]-(top-10)} more.`.replace(/Then take away (-?\d+) more\./,(m,n)=>+n>0?m:`You only need to take ${b[p]}.`):`Start at ${b[p]} and count up to ${top}.`,
+      {before,help:s=>{if(s.mat)s.mat.take={[p]:b[p]}},after:s=>{s.col.res[p]=r;if(s.mat){s.mat.take=null;s.mat.rows[0][p]=r}},ok:lead&&len>1?`A 0 at the front isn't needed.`:''}));
+  }
+  return {key:A+'-'+X,scene,steps,end:`${fmt(A)} − ${fmt(X)} = ${fmt(A-X)}`,eqEnd:1};
+}
+/* solve on paper, type only the answer; a miss shows the worked column */
+function paper(p,total){
+  const q=p.end.split(' = ')[0];
+  return {key:p.key,scene:{},steps:[num('Work it out on paper. Then type your answer.',`${q} = ${B}`,total,'Here it is worked out. Find where yours went a different way.',
+    {help(s){s.col=solved(p).col}})],end:p.end,eqEnd:1,endScene:()=>solved(p)};
+}
+const solved=p=>{if(!p.fin){p.fin=1;p.steps.forEach(x=>x.after&&x.after(p.scene));p.scene.col.act=null;delete p.scene.mat}return p.scene};
+
+/* ---------- levels ---------- */
+const two=()=>rnd(1,9)*10+rnd(1,9);
+const M=(n,cap)=>mat([cap.map((_,p)=>dig(n)[p]||0)],cap);
+const readAll=(d,top)=>[...seq(top+1).reverse().map(p=>num(`How many ${C(p,NAME[p])}?`,`${B} ${NAME[p]}`,d[p],[`Count the small single cubes.`,`Count the tall sticks. Each one is a ten.`,`Count the big squares. Each one is a hundred.`][p]+(d[p]?'':' If there are none, type 0.'),{before(s){s.mat.hi=p}}))];
+const words=(d)=>seq(d.length).reverse().map(p=>many(d[p],p)).join(' and ').replace(/ and (?=.* and )/g,', ');
+const total=(n)=>{const d=dig(n);return num(`${words(d)}. What number is that?`,`${B}`,n,`Write one digit for each place: ${words(d)}.`,{before(s){if(s.mat)s.mat.hi=null}})};
+const LEVELS=[
+{id:'bundle',sec:'Part 1: Tens and ones',title:'Make a ten',d:'Ten ones are one ten',n:4,
+ intro:[{s:{loose:{n:10,t:0,pos:scatter(10)}},t:`Here are ${C(0,'10 ones')}. Counting lots of little cubes is slow.`},{s:{loose:{n:0,t:1,pos:[]}},t:`So we stick 10 together. ${C(0,'10 ones')} make ${C(1,'1 ten')}!`}],
+ make:n=>uniq(n,k=>{const t=k<1?1:rnd(2,3),o=rnd(1,9),N=t*10+o;return {key:t+''+o,scene:{loose:{n:N,t:0,pos:scatter(N)}},steps:[{t:'bundle',ask:'Make as many tens as you can.'},num(`How many ${C(1,'tens')}?`,`${B} tens`,t,'Count the tall sticks.'),num(`How many loose ${C(0,'ones')}?`,`${B} ones`,o,'Count the little cubes that are left.'),num(`${many(t,1)} and ${many(o,0)}. How many cubes altogether?`,B,N,`Count the tens: ${seq(t).map(i=>10*i+10).join(', ')}. Then count on ${o} more.`)],end:`${many(t,1)} and ${many(o,0)} make ${N}.`}})},
+{id:'read',title:'Tens and ones',d:'Read the blocks',n:5,
+ intro:[{s:{mat:M(34,[10,9])},q:'34',t:`${C(1,'3 tens')} and ${C(0,'4 ones')} is thirty-four. Tens go on the left, ones go on the right.`}],
+ make:n=>uniq(n,k=>{const N=k===3?rnd(2,9)*10:two();return {key:N,scene:{mat:M(N,[10,9])},steps:[...readAll(dig(N),1),total(N)],end:`${words(dig(N))} is ${N}.`}})},
+{id:'build',title:'Build it',d:'Make the number with blocks',n:6,
+ intro:[{s:{mat:M(25,[10,9])},q:'25',t:`I made 25 with ${C(1,'2 tens')} and ${C(0,'5 ones')}. Now you build some numbers.`}],
+ make:n=>uniq(n,k=>{const N=k===3?rnd(2,9)*10:two();return {key:N,scene:{mat:mat([[0,0]],[10,9])},steps:[{t:'build',ask:`Build ${N}.`,n:N,want:dig(N)}],end:`${N} is ${words(dig(N))}.`}})},
+{id:'worth',title:"What's it worth?",d:'The 4 in 47 is worth 40',n:8,
+ intro:[{s:{chart:{d:[7,4],hi:1}},t:`In 47, the ${C(1,'4')} is in the ${C(1,'tens')} place. It's worth ${C(1,'40')}, not 4.`},{s:{chart:{d:[4,4]}},t:`In 44, both digits are 4. But this one is worth ${C(1,'40')}, and that one is worth ${C(0,'4')}.`}],
+ make:n=>uniq(n,k=>{const a=rnd(1,9),b=k%4===1?a:rnd(1,9),p=k%3===2?0:1,N=a*10+b,d=p?a:b,w=p?d*10:d,h=p?`It's in the tens place. ${d} ${d===1?'ten is':'tens are'} the same as how many ones?`:`It's in the ones place, so it's just ${d} ${d===1?'one':'ones'}.`,help=s=>{s.mat=M(N,[10,9]);s.mat.hi=p},ask=`The digit in the box is ${d}. What is it worth in ${N}?`;
+  return {key:N+'/'+p,scene:{chart:{d:[b,a],hi:p}},steps:[k<4?pick(ask,[[d,!p],[d*10,!!p]],h,{help}):num(ask,`${d} ${d===1?ONE[p]:NAME[p]} = ${B}`,w,h,{help})],end:`The ${C(p,d)} in ${N} is worth ${C(p,w)}.`}})},
+{id:'hund',sec:'Part 2: Hundreds and thousands',title:'Make a hundred',d:'Ten tens are one hundred',n:4,
+ intro:[{s:{mat:mat([[0,10,0]],[5,10,1])},t:`Here are ${C(1,'10 tens')}. We can trade them, just like we did with ones.`},{s:{mat:mat([[0,0,1]],[5,10,1])},q:'100',t:`${C(1,'10 tens')} make ${C(2,'1 hundred')}!`}],
+ make:n=>uniq(n,k=>{const t=rnd(1,4),o=rnd(1,9),h=rnd(0,2),N=(h+1)*100+t*10+o,d=dig(N);return {key:N,scene:{mat:mat([[o,t+10,h]],[10,14,3])},steps:[act(`There are ${many(t+10,1)}. That's enough to make a ${C(2,'hundred')}.`,'Trade 10 tens',{after(s){s.mat.rows[0]=d.slice();s.mat.pop=2}}),...readAll(d,2),total(N)],end:`${words(d)} is ${N}.`}})},
+{id:'zero',title:'Zero holds the place',d:'305 is not 35',n:5,
+ intro:[{s:{mat:M(203,[10,9,3]),chart:{d:[3,0,2],hi:1}},t:`There are no ${C(1,'tens')} here. We write a 0 to hold the tens place, so this is 203.`}],
+ make:n=>uniq(n,k=>{const h=rnd(1,4),x=rnd(1,9),mid=k%3!==2,N=mid?h*100+x:h*100+x*10,d=dig(N);const wrongs=mid?[h*10+x,h*100+x*10]:[h*10+x,h*100+x];
+  return {key:N,scene:{mat:M(N,[10,9,4]),chart:{d:[null,null,null]}},steps:[...[2,1,0].map(p=>num(`How many ${C(p,NAME[p])}?`,'',d[p],d[p]?`Count the blocks in the ${NAME[p]} part.`:`There aren't any, so type 0 to hold the place.`,{cell:['chart',p],before(s){s.mat.hi=p},after(s){s.chart.d[p]=d[p]}})),
+   pick('So which number is it?',shuf([[N,1],[wrongs[0],0],[wrongs[1],0]]),`${words(d)}. Read the digits in the chart from left to right.`,{before(s){s.mat.hi=null}})],end:`${N} is ${words(d)}.`}})},
+{id:'apart',title:'Break it apart',d:'345 = 300 + 40 + 5',n:6,
+ intro:[{s:{chart:{d:[5,4,3]}},q:`345 = ${C(2,300)} + ${C(1,40)} + ${C(0,5)}`,t:'Every number is made of parts. Each digit tells you one part.'}],
+ make:n=>uniq(n,k=>{const d=[rnd(1,9),k===5?0:rnd(1,9),rnd(1,9)],N=d[2]*100+d[1]*10+d[0],v=d.map((x,p)=>x*[1,10,100][p]);
+  if(k%2)return {key:N,scene:{chart:{d:[null,null,null]}},steps:[num('Put the parts together.',`${[2,1,0].filter(p=>d[p]).map(p=>C(p,v[p])).join(' + ')} = ${B}`,N,`${words(d)}.`+(d[1]?'':' Use a 0 to hold the tens place.'),{help(s){s.chart.d=d},after(s){s.chart.d=d}})],end:`${[2,1,0].filter(p=>d[p]).map(p=>C(p,v[p])).join(' + ')} = ${N}`};
+  return {key:N,scene:{chart:{d}},steps:[2,1,0].map(p=>num(`What is the ${C(p,d[p])} worth?`,`${N} = `+[2,1,0].map(q=>q>p?C(q,v[q]):q===p?B:'?').join(' + '),v[p],`It's in the ${NAME[p]} place. That's ${many(d[p],p)}.`,{before(s){s.chart.hi=p},after(s){s.chart.hi=null}})),end:`${N} = ${C(2,v[2])} + ${C(1,v[1])} + ${C(0,v[0])}`}})},
+{id:'cmp',title:'Which is bigger?',d:'Start with the biggest place',n:6,
+ intro:[{s:{chart:{d:[2,4,3],hi:1}},q:'342 > 329',t:`Compare the ${C(2,'hundreds')} first. Both are 3, so look at the ${C(1,'tens')}. 4 tens beats 2 tens, so 342 is bigger.`},{t:`The sign opens its wide side to the bigger number.`,q:'342 > 329'}],
+ make:n=>uniq(n,k=>{let a,b,p;do{const h=rnd(1,9),t=rnd(0,9);if(k===2){a=rnd(100,199);b=rnd(70,99)}else if(k%3===0){a=h*100+rnd(0,9)*10+rnd(5,9);b=rnd(1,9)*100+rnd(0,9)*10+rnd(0,9)}else if(k%3===1){a=h*100+rnd(0,9)*10+rnd(0,4);b=h*100+rnd(0,9)*10+rnd(5,9)}else{a=h*100+t*10+rnd(0,9);b=h*100+t*10+rnd(0,9)}
+   const A=dig(a),D=dig(b);p=[2,1,0].find(q=>(A[q]||0)!==(D[q]||0))}while(a===b||(k%3===1&&p!==1));if(rnd(0,1))[a,b]=[b,a];
+  const A=dig(a),D=dig(b),big=Math.max(a,b),h=A.length!==D.length?`${Math.min(a,b)} has no hundreds at all.`:`Look at the ${C(p,NAME[p])}: ${A[p]} and ${D[p]}.`+(p<2?` The places before that are the same.`:'');
+  const pad=x=>[0,1,2].map(q=>x[q]??'');return {key:a+'/'+b,scene:{charts:[{d:pad(A)},{d:pad(D)}]},steps:[pick('Which number is bigger?',[[a,a===big],[b,b===big]],h,{help(s){s.charts.forEach(c=>c.hi=A.length!==D.length?2:p)}}),pick('Which sign goes in the middle?',[['&gt;',a>b],['&lt;',a<b]],`The wide side opens to the bigger number, ${big}.`,{eq:`${a} ${B} ${b}`})],end:`${big} is bigger than ${Math.min(a,b)}. <br>${a} ${a>b?'&gt;':'&lt;'} ${b}`}})},
+{id:'more',title:'10 more, 100 less',d:'Only one place changes (usually!)',n:8,
+ intro:[{s:{chart:{d:[7,4,3],hi:1}},q:`347 + 10 = 357`,t:`10 more means 1 more ${C(1,'ten')}. Only the tens digit changes.`},{q:`395 + 10 = 405`,s:{chart:{d:[5,9,3],hi:1}},t:`But look! 9 tens and 1 more is 10 tens. That makes a new ${C(2,'hundred')}.`}],
+ make:n=>uniq(n,k=>{const p=[1,2,0,1,2,1,1,0][k],s=k%2?-1:1,hard=k>4;let d=[rnd(0,9),rnd(0,9),rnd(2,7)];d[p]=p===2?rnd(2,7):hard?(s>0?9:0):rnd(1,8);const N=d[2]*100+d[1]*10+d[0],by=[1,10,100][p],A=N+s*by;
+  return {key:N+'/'+k,scene:{chart:{d}},steps:[num(`What is ${C(p,by)} ${s>0?'more':'less'} than ${N}?`,`${N} ${s>0?'+':'−'} ${by} = ${B}`,A,hard?(s>0?`9 ${NAME[p]} and 1 more is 10 ${NAME[p]}. Trade them for ${many(1,p+1)}.`:`There are no ${NAME[p]} to take. Open up ${many(1,p+1)} to get 10 ${NAME[p]}.`):`Look at the ${C(p,NAME[p])}. Make the ${d[p]} go ${s>0?'up':'down'} by 1.`,{help(s){s.chart.hi=p},after(s){s.chart={d:dig(A)}}})],end:`${N} ${s>0?'+':'−'} ${by} = ${A}`}})},
+{id:'thou',title:'Thousands',d:'Ten hundreds are one thousand',n:6,
+ intro:[{s:{chart:{d:[7,0,2,4],hi:3}},q:'4,207',t:`The pattern keeps going. ${C(2,'10 hundreds')} make ${C(3,'1 thousand')}. We write a comma after the thousands.`}],
+ make:n=>uniq(n,k=>{const d=[rnd(1,9),rnd(1,9),rnd(1,9),rnd(1,9)];if(k%2)d[rnd(0,2)]=0;const N=d[3]*1000+d[2]*100+d[1]*10+d[0];
+  if(k%2)return {key:N,scene:{chart:{d:[null,null,null,null]}},steps:[num(`${words(d)}. What number is it?`,B,N,`Write one digit for each place. Don't skip the 0.`,{help(s){s.chart.d=d},after(s){s.chart.d=d}})],end:`${words(d)} is ${fmt(N)}.`};
+  const p=[3,2,1][k/2],w=d[p]*10**p;return {key:N,scene:{chart:{d,hi:p}},steps:[num(`What is the digit in the box worth in ${fmt(N)}?`,`${d[p]} ${d[p]===1?ONE[p]:NAME[p]} = ${B}`,w,`It's in the ${NAME[p]} place. One ${ONE[p]} is ${fmt(10**p)}.`)],end:`The ${C(p,d[p])} in ${fmt(N)} is worth ${C(p,fmt(w))}.`}})},
+{id:'up',sec:'Part 3: Trading',title:'Trade up',d:'Getting ready to carry',n:5,
+ intro:[{s:{mat:mat([[13,2]],[18,9])},t:`${C(1,'2 tens')} and ${C(0,'13 ones')}. That's too many ones for one digit!`},{s:{mat:mat([[3,3]],[18,9])},q:'33',t:`So trade ${C(0,'10 ones')} for ${C(1,'1 ten')}. Now it's ${C(1,'3 tens')} and ${C(0,'3 ones')}. It's still the same amount.`}],
+ make:n=>uniq(n,k=>{const t=rnd(1,7),o=rnd(11,18),N=t*10+o;
+  if(k>2)return {key:t+'/'+o,steps:[num(`${many(t,1)} and ${many(o,0)}. What number is that?`,`${t*10} + ${o} = ${B}`,N,`Trade 10 ones for 1 ten. Now there are ${many(t+1,1)} and ${many(o-10,0)}.`,{})],end:`${many(t,1)} and ${many(o,0)} make ${N}.`};
+  return {key:t+'/'+o,scene:{mat:mat([[o,t]],[18,9])},steps:[act(`${many(t,1)} and ${many(o,0)}. Too many ones!`,'Trade 10 ones for 1 ten',{after(s){s.mat.rows[0]=[o-10,t+1];s.mat.pop=1}}),num(`How many ${C(1,'tens')} now?`,`${B} tens`,t+1,`You had ${t} and got 1 more.`),num(`How many ${C(0,'ones')} are left?`,`${B} ones`,o-10,`You had ${o} and traded 10 away.`),num('What number is it?',B,N,`${many(t+1,1)} and ${many(o-10,0)}.`)],end:`${many(t,1)} and ${many(o,0)} make ${N}.`}})},
+{id:'down',title:'Trade down',d:'Getting ready to borrow',n:5,
+ intro:[{s:{mat:M(42,[18,9])},t:`42 is ${C(1,'4 tens')} and ${C(0,'2 ones')}. What if we need more ones?`},{s:{mat:mat([[12,3]],[18,9])},t:`Open up a ten! Now it's ${C(1,'3 tens')} and ${C(0,'12 ones')}. It's still 42.`}],
+ make:n=>uniq(n,k=>{const t=rnd(2,9),o=rnd(1,8),N=t*10+o;
+  if(k>2)return {key:N,steps:[num(`Open up one ten. How many ${C(0,'ones')} does ${N} have now?`,`${N} = ${many(t-1,1)} and ${B} ones`,o+10,`The ten you opened gives 10 ones. Put them with the ${o} you had.`)],end:`${N} is the same as ${many(t-1,1)} and ${many(o+10,0)}.`};
+  return {key:N,scene:{mat:M(N,[18,9])},steps:[act(`This is ${N}. Open up a ten to get more ones.`,'Open a ten',{after(s){s.mat.rows[0]=[o+10,t-1]}}),num(`How many ${C(1,'tens')} are left?`,`${B} tens`,t-1,`You had ${t} and opened 1.`),num(`How many ${C(0,'ones')} now?`,`${B} ones`,o+10,`10 new ones and the ${o} you had.`),pick(`It was ${N} before. What is it now?`,[['Less',0],['The same',1],['More',0]],'We only broke a ten into pieces. Nothing was added or taken away.')],end:`${N} is the same as ${many(t-1,1)} and ${many(o+10,0)}.`}})}
+];
+
+/* ---------- voice and sound ---------- */
+const synth=window.speechSynthesis;let said='',voice=null;
+const plain=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent.replace(/(\d),(?=\d{3})/g,'$1').replace(/×/g,' times ').replace(/\+/g,' plus ').replace(/−/g,' minus ').replace(/=/g,' equals ').replace(/□/g,' what ')};
+function speak(h,force){said=h;if(!synth||(!S.voice&&!force))return;try{synth.cancel();const u=new SpeechSynthesisUtterance(plain(h));u.lang='en-US';u.rate=.9;
+  voice=voice||synth.getVoices().find(v=>/^en/i.test(v.lang)&&/Samantha|Ava|Google US/.test(v.name));if(voice)u.voice=voice;synth.speak(u)}catch(e){}}
+const hush=()=>{try{synth&&synth.cancel()}catch(e){}};
+let AC=null;
+function beep(fr,dur=.09){if(!S.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume&&AC.resume();
+  fr.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+i*dur;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+dur+.02)})}catch(e){}}
+
+/* ---------- playing ---------- */
+let R=null,P=null,si=0,missed=false,busy=false,timers=[];
+const later=(f,ms)=>timers.push(setTimeout(f,ms)),clear=()=>{timers.forEach(clearTimeout);timers=[]};
+const show=id=>{document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)};
+const note=(h,good)=>{$('note').innerHTML=`<span>${h||''}</span>`;$('note').className=good?'good':''};
+function start(li){clear();const L=LEVELS[li];R={li,L,probs:L.make(L.n),k:-1,ok:0,tot:0,slide:0};P=null;st=null;show('play');slide()}
+function setEq(h){$('eq').innerHTML=(h||'').replace(B,`<span class="box ${cellState}">${input||'&nbsp;'}</span>`);$('eq').className=/[a-z]{3}/.test((h||'').replace(/<[^>]*>/g,''))?'words':''}
+function draw(){
+  const el=$('scene');el.className='';
+  if(st&&st.t==='cards'){el.innerHTML='<div class="cards">'+st.opts.map(([s],i)=>`<button data-o="${i}" class="${(st.state||{})[i]||''}" aria-label="Picture ${i+1}">${pics(s)[0].html}</button>`).join('')+'</div>';return}
+  const a=pics(P&&P.scene),stack=a.length>1&&!P.scene.col;el.className=stack?'stack':'';
+  el.innerHTML=a.map(q=>`<div class="part" style="flex:${stack?q.h:q.w} 1 0;${stack?'height:auto;min-height:0':''}"><div style="width:100%;height:100%;max-width:${q.w*q.max}px;max-height:${q.h*q.max}px">${q.html}</div></div>`).join('');
+  if(P&&P.scene&&P.scene.mat)P.scene.mat.pop=null}
+function slide(){
+  const q=R.L.intro[R.slide];st=null;input='';cellState='';P={scene:q.s};$('bar').style.width='0';
+  $('ask').innerHTML=q.t;draw();setEq(q.q);note('');
+  $('ctl').innerHTML=`<div class="row"><button class="btn go" data-go="slide">${R.slide===R.L.intro.length-1?'My turn ›':'Next ›'}</button></div>`;speak(q.t);
+}
+function nextProb(){R.k++;if(R.k>=R.probs.length)return finish();P=R.probs[R.k];si=0;step()}
+function step(){
+  clear();st=P.steps[si];input='';cellState='';missed=false;busy=false;
+  if(st.before)st.before(P.scene);
+  $('bar').style.width=(R.k+si/P.steps.length)/R.probs.length*100+'%';
+  $('ask').innerHTML=st.ask;note('');draw();setEq(st.eq);speak(st.ask);
+  const c=$('ctl');
+  if(st.t==='num')c.innerHTML='<div class="pad">'+['1','2','3','4','5','⌫','6','7','8','9','0','✓'].map(k=>`<button data-k="${k}" class="${k==='✓'?'ok':''}" aria-label="${k==='⌫'?'Erase':k==='✓'?'Check':k}">${k}</button>`).join('')+'</div>';
+  else if(st.t==='pick')c.innerHTML='<div class="picks">'+st.opts.map(([h],i)=>`<button class="btn" data-o="${i}">${h}</button>`).join('')+'</div>';
+  else if(st.t==='cards')c.innerHTML='';
+  else if(st.t==='act')c.innerHTML=`<div class="row"><button class="btn go" data-go="act">${st.label}</button></div>`;
+  else if(st.t==='bundle')c.innerHTML='<div class="row"><button class="btn alt" data-go="tie">Make a ten</button><button class="btn go" data-go="tied">No more tens</button></div>';
+  else if(st.t==='build'){const P_=P.scene.mat.cap.length;c.innerHTML=`<div class="mini n${P_}">${seq(P_).reverse().map(p=>`<div class="c${p}">${NAME[p]}<p><button data-d="${p}-" aria-label="Fewer ${NAME[p]}">−</button><b id="d${p}">0</b><button data-d="${p}+" aria-label="More ${NAME[p]}">+</button></p></div>`).join('')}</div><div class="row" style="margin:0"><button class="btn go" data-go="built">Done</button></div>`}
+}
+function right(){
+  busy=true;clear();if(st.t!=='act'){R.tot++;if(!missed)R.ok++}beep([660,880]);
+  if(st.after)st.after(P.scene);
+  if(st.cell)P.scene&&(st.cell=null);
+  if(si<P.steps.length-1){draw();const x=st.ok;note(x?`✓ ${x}`:missed?"✓ That's it!":['✓ Yes!','✓ Good!','✓ You got it!'][rnd(0,2)],1);later(()=>{si++;step()},x?1500:800)}
+  else endProb();
+}
+function endProb(){
+  const x=st.ok;if(P.endScene)P.scene=P.endScene();if(P.scene&&P.scene.col)P.scene.col.act=null;if(P.scene&&P.scene.mat)P.scene.mat.hi=null;
+  if(st.t==='cards')draw();else{st={};draw()}
+  note(x?`✓ ${x}`:'',1);if(P.eqEnd){$('ask').innerHTML='You solved it!';setEq(P.end)}else{$('ask').innerHTML=P.end}speak(P.end);
+  $('ctl').innerHTML=`<div class="row"><button class="btn go" data-go="next">${R.k===R.probs.length-1?'Finish ›':'Next ›'}</button></div>`;
+}
+function wrong(h){const again=missed;missed=true;beep([240],.16);note(h);speak(h);return again}
+function key(k){
+  if(!st||st.t!=='num'||busy)return;
+  if(k==='✓'){if(!input)return;const v=+input;
+    if(v===st.ans){cellState='ok';setEq(st.eq);return right()}
+    input='';cellState='bad';const h=typeof st.hint==='function'?st.hint(v):st.hint;
+    if(st.help)st.help(P.scene);draw();setEq(st.eq);
+    if(wrong(h)){const t=` <b>It's ${fmt(st.ans)}. Type ${fmt(st.ans)}.</b>`;$('note').firstChild.innerHTML=t;speak(t)}
+    return}
+  cellState='';
+  if(k==='⌫')input=input.slice(0,-1);else if(input.length<5)input=(input==='0'?'':input)+k;
+  setEq(st.eq);if(st.cell)draw();
+}
+function choose(i,el){
+  if(busy||!st||!st.opts)return;st.state=st.state||{};
+  if(st.opts[i][1]){st.state[i]='yes';el.classList.add('yes');right()}
+  else{st.state[i]='no';el.classList.add('no');if(st.help){st.help(P.scene);draw()}wrong(st.hint)}
+}
+const go={
+  slide(){R.slide++;R.slide<R.L.intro.length?slide():nextProb()},
+  next:nextProb,act(){if(!busy)right()},
+  tie(){if(busy)return;const l=P.scene.loose;if(l.n<10)return void wrong(`Only ${l.n} left. You need 10 to make a ten.`);l.n-=10;l.t++;draw();beep([500,700],.08);note(l.t===1?'1 ten!':l.t+' tens!',1)},
+  tied(){if(busy)return;P.scene.loose.n>9?wrong('There are still 10 or more loose cubes. Make another ten.'):right()},
+  built(){if(busy)return;const r=P.scene.mat.rows[0],bad=seq(r.length).reverse().filter(p=>r[p]!==st.want[p]);if(!bad.length)return right();
+    const p=bad[0];P.scene.mat.hi=p;draw();wrong(`Look at the ${C(p,NAME[p])}. ${fmt(st.n)} needs ${many(st.want[p],p)}. You have ${r[p]}.`)}
+};
+function dial(p,d){if(busy)return;const r=P.scene.mat.rows[0];r[p]=Math.min(P.scene.mat.cap[p],Math.max(0,r[p]+d));P.scene.mat.hi=null;if(d>0)P.scene.mat.pop=p;$('d'+p).textContent=r[p];note('');draw();beep([440+r[p]*40],.05)}
+$('play').addEventListener('click',e=>{
+  const b=e.target.closest('[data-go],[data-k],[data-o],[data-d]');if(!b)return;const d=b.dataset;
+  if(d.k)key(d.k);else if(d.o!=null)choose(+d.o,b);else if(d.d)dial(+d.d[0],d.d[1]==='+'?1:-1);else go[d.go]()});
+addEventListener('keydown',e=>{if(!$('play').classList.contains('on'))return;
+  if(/^\d$/.test(e.key))key(e.key);else if(e.key==='Backspace')key('⌫');else if(e.key==='Escape')home();
+  else if(e.key==='Enter'){if(st&&st.t==='num'&&!busy){e.preventDefault();key('✓')}else if(!(document.activeElement&&document.activeElement.closest('#play button'))){const g=document.querySelector('#ctl .go');if(g)g.click()}}});
+function finish(){
+  clear();const li=R.li,L=R.L,pct=Math.round(R.ok/R.tot*100),pass=pct>=80,last=li===LEVELS.length-1;
+  if(pass)S.passed[L.id]=true;S.best[L.id]=Math.max(S.best[L.id]||0,pct);save();
+  const stars=pct===100?3:pass?2:1;
+  $('dPic').innerHTML=`<svg viewBox="0 0 180 80" role="img" aria-label="${stars} of 3 stars">${[0,1,2].map(i=>`<use href="#star" transform="translate(${36+54*i} ${i===1?34:46}) scale(${i===1?2.7:2.2})" ${i<stars?'':'opacity=".18"'}/>`).join('')}</svg>`;
+  $('dTitle').textContent=pct===100?'Perfect!':pass?'Great job!':'Good try!';
+  $('dScore').textContent=`${R.ok} of ${R.tot} right on the first try`;
+  const m=!pass?"Let's do this one again. It gets easier each time.":last?WIN:`You finished "${L.title}". Next is "${LEVELS[li+1].title}".`;
+  $('dMsg').textContent=m;$('dMsg').className='msg'+(pass?'':' try');
+  $('dNext').textContent=!pass?'Try again ›':last?'All steps ›':'Next step ›';
+  $('dNext').onclick=()=>!pass?start(li):last?home():start(li+1);
+  $('dAgain').style.display=pass?'':'none';$('dAgain').onclick=()=>start(li);
+  if(pass)beep([523,659,784,1047],.12);show('done');speak($('dTitle').textContent+' '+m);
+}
+function home(){clear();hush();R=null;st=null;show('home');
+  const ni=LEVELS.findIndex(l=>!S.passed[l.id]),all=ni<0,L=LEVELS[all?0:ni];
+  $('nextBtn').innerHTML=all?`<div><small>All ${LEVELS.length} steps finished!</small><b>Start ${NEXT[0]}</b></div><i>›</i>`:`<div><small>${ni?'Next up':'Start here'}</small><b>${L.title}</b><small>${L.d}</small></div><i>›</i>`;
+  $('nextBtn').onclick=()=>{if(!all)return start(ni);const a=document.createElement('a');a.href=NEXT[1];if(/^http/.test(NEXT[1]))a.target='_blank';document.body.append(a);a.click();a.remove()};
+  $('levels').innerHTML=LEVELS.map((l,i)=>(l.sec?`<h2>${l.sec}</h2>`:'')+`<button class="lv ${S.passed[l.id]?'done':''}" data-l="${i}"><span class="n">${S.passed[l.id]?'✓':i+1}</span><span><b>${l.title}</b><small>${l.d}</small></span></button>`).join('');
+  for(const [id,k] of [['voiceSeg','voice'],['soundSeg','sound']])for(const b of $(id).children){b.classList.toggle('on',(b.dataset.v==='1')===S[k]);b.setAttribute('aria-pressed',(b.dataset.v==='1')===S[k])}
+}
+$('levels').onclick=e=>{const b=e.target.closest('[data-l]');if(b)start(+b.dataset.l)};
+$('quit').onclick=$('dHome').onclick=home;$('say').onclick=()=>speak(said,true);
+$('voiceSeg').onclick=e=>{if(e.target.dataset.v){S.voice=e.target.dataset.v==='1';save();home()}};
+$('soundSeg').onclick=e=>{if(e.target.dataset.v){S.sound=e.target.dataset.v==='1';save();home();beep([660])}};
+let sure=0;$('reset').onclick=e=>{if(!sure){sure=1;e.target.textContent='Erase all progress? Tap again to confirm';setTimeout(()=>{sure=0;e.target.textContent='Start over from step 1'},4000)}else{S.passed={};S.best={};save();sure=0;e.target.textContent='Start over from step 1';home();scrollTo(0,0)}};
+if(!synth){$('voiceRow').style.display='none';$('say').style.display='none'}
+window.__t={LEVELS,addSteps,subSteps,get st(){return st},get P(){return P},get busy(){return busy}};
+home();
+}
+</script>
+<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
+</body>
+</html>
